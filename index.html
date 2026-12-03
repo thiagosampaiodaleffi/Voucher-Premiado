@@ -142,6 +142,23 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
 @keyframes skeleton{to{background-position:-300% 0}}
 .progress button{width:100%;background:none;border:0;font:inherit;color:inherit;min-height:32px;cursor:pointer}.progress button:disabled{cursor:default}
 .pickbar{background:rgba(18,18,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+/* ===== ROTA ===== */
+.route{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;max-width:1040px;margin:34px auto 0;padding:22px 26px;background:linear-gradient(135deg,rgba(227,6,19,.14),rgba(20,20,26,.9) 55%);border:1px solid rgba(255,60,70,.35);border-radius:14px}
+.route h2{text-align:left;font-size:clamp(30px,5vw,42px);margin:0 0 6px}
+.route h3{font:italic 900 26px/1.1 var(--display);text-transform:uppercase;margin-bottom:4px}
+.route address{font-style:normal;color:#e6e6ea}.route p{color:var(--mut)}
+.route .tag{margin-bottom:10px}
+.routebtns{display:flex;gap:10px;flex-wrap:wrap}
+.rbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.25);background:#1a1a20;transition:transform .2s,border-color .2s}
+.rbtn:hover{transform:translateY(-2px);border-color:#fff}
+.rbtn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.rbtn.waze{background:#33ccff;color:#052a38;border-color:#33ccff}
+.map{grid-column:1/-1;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#1b1b1f;aspect-ratio:16/6;min-height:260px}.mapcard{height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,#15151a}.mapcard svg{width:44px;height:44px;fill:var(--red);filter:drop-shadow(0 0 12px var(--red))}.mapcard strong{font-size:20px}.mapcard span{color:var(--mut)}.mapbtns{margin-top:10px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.route.inline{margin:22px auto;text-align:left;max-width:640px;grid-template-columns:1fr}
+[data-routes-inline] a{color:#fff;margin:0 4px}
+@media(max-width:700px){.map{aspect-ratio:auto;height:300px}.route{grid-template-columns:1fr;padding:20px 16px}.routebtns{flex-direction:column}.rbtn{justify-content:center;width:100%}}
 </style>
 </head>
 <body>
@@ -171,6 +188,23 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
   </ol>
 </section>
 
+<section class="route" id="route" aria-labelledby="rt">
+  <div>
+    <p class="tag"><i></i>Venha nos visitar</p>
+    <h2 id="rt">Como chegar na Gilcar</h2>
+    <address>Av. Senador Vergueiro, 4647<br>Rudge Ramos · São Bernardo do Campo – SP</address>
+  </div>
+  <div class="routebtns" data-routes></div>
+  <div class="map" id="map">
+    <div class="mapcard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+      <strong>Gilcar · Rudge Ramos</strong>
+      <span>Av. Senador Vergueiro, 4647 – São Bernardo do Campo</span>
+      <div class="mapbtns"><button type="button" class="rbtn" id="loadMap">Ver mapa aqui na página</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="screen" id="vehicles" hidden>
   <h2 tabindex="-1">Escolha seu veículo</h2>
   <p class="hint" id="carsHint">Toque no carro que você quer conhecer.</p>
@@ -187,7 +221,7 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
   <label class="field narrow" id="freeCar" hidden><span>Qual carro você procura?</span><input id="wanted" maxlength="80" autocomplete="off" placeholder="Marca e modelo"></label>
   <div class="actions">
     <button class="link" id="help">Ainda não sei, quero ajuda para escolher</button>
-    <a class="link" href="https://gilcar.com.br/Veiculos" target="_blank" rel="noopener">Ver o estoque no site da Gilcar</a>
+    <a class="link" href="https://www.instagram.com/gilcar_1972/" target="_blank" rel="noopener">Siga a Gilcar no Instagram @gilcar_1972</a>
   </div>
   <div class="pickbar" id="pickBar" hidden>
     <p id="picked" role="status"></p>
@@ -214,10 +248,11 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
   <p class="hint">E tem mais: comparecendo à Gilcar na data combinada, você recebe o seu prêmio: o Voucher Misterioso!</p>
   <p class="closing">Na Gilcar, até sua visita pode virar um presente!</p>
   <p class="terms">O Voucher Misterioso é entregue somente mediante comparecimento presencial à loja, conforme as condições da campanha.</p>
+  <div class="route inline"><div><h3>Salve a rota até a loja</h3><p>Chegue direto, sem perder tempo no dia da visita.</p></div><div class="routebtns" data-routes></div></div>
   <div class="actions"><a class="btn" id="again" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a><button class="link" id="edit">Corrigir meus dados</button></div>
 </section>
 </main>
-<footer class="wrap">Gilcar · Av. Senador Vergueiro, 4647 – Rudge Ramos, São Bernardo do Campo – SP · (11) 4367-6767<br>Voucher Misterioso mediante comparecimento presencial, conforme as condições da campanha.</footer>
+<footer class="wrap">Gilcar · Av. Senador Vergueiro, 4647 – Rudge Ramos, São Bernardo do Campo – SP · (11) 4367-6767 · <span data-routes-inline></span><br>Voucher Misterioso mediante comparecimento presencial, conforme as condições da campanha.</footer>
 <a class="float" id="float" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>WhatsApp</a>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -227,6 +262,7 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
    ===================================================================== */
 const CONFIG = {
   whatsapp: "551143676767",
+  instagram: "https://www.instagram.com/gilcar_1972/",   // destino do botão "Ver detalhes"
 
   /* VEÍCULOS: estoque copiado de gilcar.com.br/Veiculos em 30/11/2026.
      NÃO se atualiza sozinho: apague a linha do carro vendido e acrescente os novos.
@@ -395,7 +431,7 @@ function card(v){
   info.append(el("strong","",`${v.marca} ${v.modelo}`), el("small","",v.versao), el("span","year",v.ano));
   const row=el("div","row"), b=el("button","choose","Quero este"), a=el("a","more","Ver detalhes");
   b.type="button"; b.onclick=choose; b.setAttribute("aria-pressed","false");
-  a.href=v.link; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no site da Gilcar");
+  a.href=CONFIG.instagram; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no Instagram da Gilcar");
   row.append(b,a); c.append(ph,info,row); return c;
 }
 function filterCars(){
@@ -496,6 +532,20 @@ Quero confirmar meu agendamento e saber mais sobre o Voucher Misterioso!`);
 };
 
 /* ===== INÍCIO ===== */
+/* ===== ROTA (Google Maps e Waze) ===== */
+const MAPS_URL = "https://share.google/JYrSk8xrVx6VKNxb1";
+const WAZE_URL = "https://waze.com/ul?q="+encodeURIComponent("Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo")+"&navigate=yes";
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+const NAV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg>';
+function routeLink(cls,icon,label,href){ const a=el("a","rbtn "+cls); a.innerHTML=icon+"<span></span>"; a.lastChild.textContent=label; a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+document.querySelectorAll("[data-routes]").forEach(box=>box.append(routeLink("maps",PIN,"Abrir no Google Maps",MAPS_URL),routeLink("waze",NAV,"Abrir no Waze",WAZE_URL)));
+document.querySelectorAll("[data-routes-inline]").forEach(s=>{ [["Google Maps",MAPS_URL],["Waze",WAZE_URL]].forEach(([t,u])=>{ const a=el("a","",t); a.href=u; a.target="_blank"; a.rel="noopener"; s.append(a); }); });
+$("#loadMap").onclick=()=>{
+  const f=document.createElement("iframe");
+  f.title="Mapa com a localização da Gilcar"; f.loading="lazy"; f.allowFullscreen=true; f.referrerPolicy="no-referrer-when-downgrade";
+  f.src="https://www.google.com/maps?q="+encodeURIComponent("Gilcar, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo SP")+"&z=16&hl=pt-BR&output=embed";
+  $("#map").replaceChildren(f);
+};
 const clearError = k => { $("#e-"+k).textContent=""; $("#"+k).removeAttribute("aria-invalid"); };
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 addEventListener("popstate",e=>show(e.state?.id||"hero"));
