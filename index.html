@@ -34,6 +34,7 @@ background:linear-gradient(180deg,#ff2b36,var(--red) 55%,var(--red-dk));box-shad
 
 /* ===== TOPO E PROGRESSO ===== */
 header{display:flex;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 0 6px}
+.logo{width:clamp(150px,40vw,190px);height:auto}
 .brand{font:italic 900 38px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;text-align:center}.brand b{color:var(--red)}.brand small{display:block;font:600 11px var(--body);letter-spacing:.32em;color:#c9c9cf}
 .progress{display:flex;list-style:none;gap:6px;padding:10px 0 26px}
 .progress li{flex:1;border-top:4px solid var(--line);padding-top:6px;font-size:13px;font-weight:600;color:var(--mut);text-align:center}
@@ -144,7 +145,7 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
 .pickbar{background:rgba(18,18,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 
 /* ===== ROTA ===== */
-.route{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;max-width:1040px;margin:34px auto 0;padding:22px 26px;background:linear-gradient(135deg,rgba(227,6,19,.14),rgba(20,20,26,.9) 55%);border:1px solid rgba(255,60,70,.35);border-radius:14px}
+.route{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;width:min(1040px,100% - 32px);margin:34px auto 0;padding:22px 26px;background:linear-gradient(135deg,rgba(227,6,19,.14),rgba(20,20,26,.9) 55%);border:1px solid rgba(255,60,70,.35);border-radius:14px}
 .route h2{text-align:left;font-size:clamp(30px,5vw,42px);margin:0 0 6px}
 .route h3{font:italic 900 26px/1.1 var(--display);text-transform:uppercase;margin-bottom:4px}
 .route address{font-style:normal;color:#e6e6ea}.route p{color:var(--mut)}
@@ -156,13 +157,77 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
 .rbtn.waze{background:#33ccff;color:#052a38;border-color:#33ccff}
 .map{grid-column:1/-1;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#1b1b1f;aspect-ratio:16/6;min-height:260px}.mapcard{height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,#15151a}.mapcard svg{width:44px;height:44px;fill:var(--red);filter:drop-shadow(0 0 12px var(--red))}.mapcard strong{font-size:20px}.mapcard span{color:var(--mut)}.mapbtns{margin-top:10px}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.rbtn.zap{background:#128c4a;border-color:#128c4a}.tel{color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .route.inline{margin:22px auto;text-align:left;max-width:640px;grid-template-columns:1fr}
 [data-routes-inline] a{color:#fff;margin:0 4px}
 @media(max-width:700px){.map{aspect-ratio:auto;height:300px}.route{grid-template-columns:1fr;padding:20px 16px}.routebtns{flex-direction:column}.rbtn{justify-content:center;width:100%}}
+.hot{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:#ffb3b7}
+.hot i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff3b45;box-shadow:0 0 10px 2px #ff3b45;animation:blink 1.6s ease-in-out infinite}
+.hot.big{margin-top:8px;font-size:15px}
+
+/* ===== REFINAMENTO ===== */
+.micro{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
+.trust{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;text-align:center;color:var(--mut);font-size:13px;line-height:1.35}
+.trust b{display:block;color:#fff;font-size:15px}
+.filters{grid-template-columns:1fr}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:2px 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:30px;background:#17171c;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.car small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pickbar{position:fixed;left:0;right:0;bottom:0;max-width:none;margin:0;border-width:1px 0 0;border-radius:16px 16px 0 0;display:flex;align-items:center;gap:12px;
+padding:10px max(16px,calc((100% - 1040px)/2)) calc(10px + env(safe-area-inset-bottom))}
+.pickbar img{width:64px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none;background:#1b1b1f}
+.pickbar p{flex:1;min-width:0;margin:0;line-height:1.25}.pickbar small{display:block;color:var(--mut);font-size:12px}
+.pickbar strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickbar .btn{width:auto;flex:none;min-height:52px;padding:6px 20px;font-size:22px}
+body.picking{padding-bottom:130px}
+body:not(.picking) .pickbar{display:none}
+body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
+.sumtop{display:flex;gap:12px;align-items:center}
+.sumtop img{width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none;background:#1b1b1f}
+.sumtxt small{display:block;color:var(--mut);font-size:13px}.sumtxt strong{font-size:17px;line-height:1.25}
+.giftnote{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:12px 14px;border:1px solid rgba(255,201,74,.45);border-radius:12px;background:linear-gradient(135deg,rgba(255,201,74,.12),rgba(20,20,26,.85))}
+.giftnote img{width:44px;height:auto;flex:none;mix-blend-mode:screen}
+.giftnote p{font-size:15px;line-height:1.4}.giftnote strong{display:block;color:var(--gold);font-size:16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.quick button{min-height:44px;padding:0 14px;border-radius:30px;background:#17171c;border:1px solid var(--line);cursor:pointer;font-weight:600}
+.quick button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.recap{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;max-width:460px;margin:8px auto 20px;padding:16px 18px;text-align:left;background:rgba(20,20,26,.85);border:1px solid rgba(255,60,70,.4);border-radius:12px}
+.recap dt{color:var(--mut)}.recap dd{font-weight:600}
+.btn.alt{background:#1a1a20;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+@media(max-width:560px){
+ .cars{grid-template-columns:repeat(2,1fr);gap:10px}
+ .car strong{font-size:16px}.car .info{padding:10px}.year{margin-top:6px}
+ .row{grid-template-columns:1fr;padding:0 10px 10px;gap:6px}.row>*{min-height:44px;font-size:14px}
+ .trust{font-size:12px}.trust b{font-size:14px}
+ .float{padding:0;width:54px;justify-content:center}.float span{display:none}
+ .pickbar .btn{font-size:19px;padding:6px 14px}.pickbar img{width:52px}
+}
+.slots button.premium{border-color:rgba(255,201,74,.6);color:var(--gold)}
+.slots button.premium:before{content:"★ "}
+.slots button.premium[aria-pressed=true]{background:linear-gradient(135deg,#ffd466,#c8921a);color:#1a1200;border-color:#ffd466}
+.vip{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px 16px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(135deg,rgba(255,201,74,.2),rgba(20,20,26,.92));position:relative;overflow:hidden;animation:vipin .7s cubic-bezier(.2,.9,.3,1.2) both,vipglow 1.6s ease-in-out .7s 2}
+.vip:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:vipshine 1.4s ease-out .3s 1 both}
+.vip svg{width:34px;height:34px;flex:none;fill:var(--gold);animation:vipspin 1s cubic-bezier(.2,.9,.3,1.3) both}
+.vip p{font-size:15px;line-height:1.4}.vip strong{display:block;color:var(--gold);font:italic 900 24px/1.1 var(--display);text-transform:uppercase}
+@keyframes vipin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes vipglow{50%{box-shadow:0 0 30px rgba(255,201,74,.55)}}
+@keyframes vipshine{to{left:130%}}
+@keyframes vipspin{from{transform:rotate(-200deg) scale(0)}}
+.ig-card{display:flex;align-items:center;gap:14px;max-width:640px;margin:18px auto 0;padding:14px 16px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:linear-gradient(135deg,rgba(227,6,19,.22),rgba(20,20,26,.9));color:#fff;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s}
+.ig-card:hover{transform:translateY(-2px);border-color:#fff}
+.ig-card svg{width:34px;height:34px;flex:none;fill:none;stroke:#fff;stroke-width:1.8}
+.ig-card strong{display:block;font-size:17px}.ig-card small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.ig-card em{margin-left:auto;flex:none;font-style:normal;font-weight:700;font-size:14px;padding:8px 14px;border-radius:30px;background:#fff;color:#000}
+.cars .ig-card{grid-column:1/-1;max-width:none;width:100%;margin:6px 0}
+#hero>.ig-card{grid-column:1/-1;width:100%}
+.rbtn.ig{background:linear-gradient(135deg,#833ab4,#e1306c 55%,#fcb045);border-color:transparent}.rbtn.ig svg{fill:none;stroke:#fff;stroke-width:1.8}
+@media(max-width:560px){.ig-card em{display:none}}
 </style>
 </head>
 <body>
-<header><p class="brand">Gil<b>car</b><small>Desde 1972</small></p></header>
+<header><img class="logo" src="data:image/webp;base64,UklGRvI/AABXRUJQVlA4WAoAAAAQAAAAbQEAfwAAQUxQSBobAAABGYVt2zYQkk75/4/zQ0T/JwASld3drxy7NYMNxAih1KMgbQOm9S97R0NETAD4U4PtxPRO27Zu27a1izz+2rXWUmtvY3/8TR6b4vh7JI9CcfxBikf2V9r+giciJ0Dvs//LLkmOzMzMzMzMzMzMtpiZmZmZLWZmZmZmZmYIfr/neZ9zqs6pCu+NTK3NV49U2si0+E5k5miiccQeOI7Yzh3V5tZAZY6qI2PUE5lP0P/ALHz+gckc7c+QTbR0NLnlHJc3sloqTWRa3sjUmnzUUskRtiY3tTYyn6D+gNLCNzO1OjJ/gu7IvHCyiXryiSozDxxz1JNPNHK+VHLemTFqbT5vUDJGS482NzvC5Y2w5Ahbm5tak48WKjMtb2RqObcqqI7MHW3ek4/eoCYyjeg1R958o9bkXcH5B2ZyR63Oe6AyR6PFvNX50DFHrQ4iYgL+h38DH9Nje9xP4AmuXft4H/tjnXksn/pTfMpP9gk+/id8kE8y/ak+LcuhH/MTffrP8vc/hcfX77pRBMGns8unGZZ28Ik/zof9EBf+8B/9/MPlSU/oBb+QDfPzj6dvFwQ4jA2K0HB66/QnH57/w3zg9/dBP8b0cqGpF/+SnvzubkMtSAkGhcAFHseqok6DvU6/9RN96Pf1/j/kZYfLeZ7Na3maT1hSCEJkjQAJKKgzglLUDa5yla177Pc+7+lJPuXdtfVjf4TzPvKdleUm3ePa8jjnZph+zi/raRAiRgUJwA7qBhCAKZZcIq51/um5hRnK7NZPuvXjvff38AEuW5ZzaNuG3/8MNjyRhVEXQVncJgIgSG0oteobisMFCcDudJUHeJA7O+DdfJCrLLd4/E/vOTzEiqlVO6dGbYGCUuqaBu1EIrVtRFZgFB/3Y5367t/Bjmsth1iz9wt4xjuf+Ea1Eq0FAQoAGyLJSqWGTaUEYAF2EtgF4W7rR33mz7Rcdnr5wpN9Yc/3ydzbmhYsgKCmMYg0CkhEqbDpJW+cgG0seduTWPX7n9rsPQ2XGxz+Yp/Hhu2DKIAiqW3IWBBGQBRs0WOiHNgZCoCNtLjtiR245QF2LBd4Si/heR+7OBwiBYBBdUylAUQ2bAAJVwGqQakjpDDqr1h4ck/XNz67rLfqRX7Pp7J7O0CdyJr6NXpUJAh5TGwgAEmymF+xZrepj3yVZTk9u5f9ELfYtnTGNGnqFqlGTcm9GWGEMRWAJCw2bd6+4s4uu8y27sX996elgQJkmnQt2YylwBUFCSjkK1JR8M61WzZd9p6WzZ79y3nW9zako0fVohYY9WbnkCzSQs64jgEBks3C4mjFVT6Kl7nWXOoVPG1mO5EarN6qRdZYPZiaElkbgqwNSEkBglSBY27dzNqbvfFlrCf1Ur7nyllGZA2Y1ABKXKWMMLWdSMI9YFAOW4jUgjAIQDKjbV2366mXpY56+c9/3WwEWSf5TLZCiIzp0YAthIGgUYvKpEAkIAqj+dH5H3l6mekhXuVlFsqIrDHVptpkJSp7SoXBAFIj1RYgg5QBqWWNN9/sRyzLRmd5jc/W7gALGwTGKKc6EpWmZyXY9GT1VgKgHojC4vDUt32VZaHn9JpXDxVAEakEYCzVyEo0Y7BEfanClpqSIjEilVEMd93VyzzP8X5XDxSAASQEyGAyWTmhWVumdyljQ/TkxJYEUJSDaNm59WM+8rLOwZ9l9VABIAGIVMLUFjWNegDk3pAqpJ4QUCDnAJSA3cXWW1y2OfBVHzxQYBCZSqF6WSuplnBisDSuUgORoAKRg8LOY29xzTLM4a/4HloFNqLnRkgFOAFMaqoFci1sJMDqBaScDUIZC7G421OdW1ZZ8emfT0fQuxFjbBDYAKpFWCWRyBcIcE49KLFJE4Eks33v7/lKXvjTWVgGmXvRL2LeAaUnbFRlVGVhRKqErOQaCJyQtzOFrFCNykLNBKR24zEv9++8mJf20tcvLmsc/1JXDEdgepaMVQNwDgw4ob5r9G5QDZB6MJakHEikg+lWx57rh/ysn3XKZ7VmWeKZ/NdDrtWncVPTgDB5ZyyQBQiJsbarkOoVFJLcgxnFcHq2LDzE+X7cC7rU7988aVEX3cxoFF10c/1OdBFBBIQgJFBQ7MTqr/tZtznogJKxVcegHgKUkU1qQEqAcSIMIBlV2ISAUkHOEP2ZbjjbTp30d17opc71FCcVWphftXHjli1Tm/siFASEFBYScmCBkEFQikG25u5tZ2tsmjR1TGUOhKkU47bCANELYIMygEgFaNS1s2XbJV7y8c/rwNGkYMum7dvXrV2zcd32TYs7p2g6yOP8h2lOWshyDpjlqBh3H5ZVAyBnTYRQFTAYCzTysOhbn2/re3qX7+f9PsjEtnjYsU9604aVG1Z0pKa0BWPQXXCpeqEDhr1UNXgShAgEEdDvHWUblyCQCAhmgzG1O5WB+8/9dXzAd/Ybj7vsRNUdvduee/63Z7QIuMy2VjY6QCB3yeLNpTXkAhMg4Sh/PJAlBgIoYJZQaQsQxAhPx4H/+OS3c8X3dvJEtP9R+zzDkw4HD4YoFDMAAmQkinLW8GOlGAnEw6oQwjl+JhuXCBggZIFEAiiBAIZUmNQJoD6Dcm8v7wHe5rt9Lx9tgpnf7ay3+VyfOgyGCvUBJMAWSBaPBcgTzVJO2FDfVMNXswtIWMzuKKsswGAACYGwqdmVWW/89DveyrvefSLZ/Rr39zyfxRzDYcQMmEpjTGrtggRPWQggEKK71RvCOeDm2q8knAIREAIIWUC2LrKVSLJWxkAw9NrPeUMP8ft3ThSbDn0uP+QkhtPRzZDKiY0hJ4AgAcIxpUgCiSdvzMWlX5NiKAYXCbn5oRPUqQw2bbrpZ3a4JoLFz/fcvt1hnlXXByNqmmolCXsTl4RqKLcqEEusLgHiweAS5LvTgBBADyIsIh+1yUAwnGbD8YdvX+qtOurgF3VvZRAdgI1Vo6ZEAgFBwobzBA8CIRFIYoFpsMJJZE38DtMoTKMUjvJSXUdCiYSBEkCEto4OPXS3haXaaMNDnHL/MowAMI2LyqBcCmGQo9SV8gRZp4HgBtlK4ncQASZyjofnUpUtsiIKNSMGm6+5z/5LsXWH39Utuo0gdQ3JAoMwMvUD4hJgWCNrKCcit1IOQJBq+NReKvzWoNrGVgKEjZUxXdEt/ot7m1tKzd3i+qNG0w6yNqktUABRJGRTOQ0ESAVoSASasyYoP5yEbYiVLyez+4MW1XYAiiKyxRHd7Gj1YauWStuOvb+NsxHkRSpLVAdNh3IDBMCctomVZGo4iYChaL6k3Aa8iW9sqwpKACbvQkCgezthdy11usW9N0EXVBuQAsAo6TkMvRwNw1cTemrgsExpvsRVc9dcFwlsQFGFVcPFCcRsXGndaCmz8K1vc8u1JKoVYUuktuixEBnC1qVnAhhgrjQXa5vZ9VBN5vDn5TrWQiqZmooCIGeKyRFt7LJ2tFSZP3ZDJxpXUG0n2UBTacAFGC4TNXeEuCGWSOYfwLQvuLUFijoQSd6FKhA750dLD238fFOzpjTWaAmHSxNZDVWFBHAeoOylHv4hDj9XZixtXIsoC1OjpUU3deiCO9GzImdUZVdQKM6OsJuKAg5vlX3oqQx9iN9rmMN93yHZAhupt0JlqSDMQlk6jNZuCyKit5ouUq520IdiXIrhmOiLcwI9har8RflprFVKpr6NqBsVUHiQwdJgZu1OU+niRsBF6kUwXWsI5QZdEh5q9ATIP8jhx6FuYwuQ6oHkGqoD7anbJU/7j1pVKNwUuCDVkYDp0nVzTECvcDgP7cX037ls5opYiWlaooZCdRynP3+7pHV9OaoImstLlopEft4llJWnyWxg+PMJzFXzMtxKia1aonaI+nHZy7ZL2MauCCglI9G8BKCAoOeeO/lgIkAz3A+9mc8kQM/Nd20ajFLRc+vfeUNeogoim2vSlmSQGM89X1D+4c+LWFCWaNBOolRED8C7eJAlaUaFsUoVjPEc5hAwoIvmER+Y72heDE8TTygA7B5sxrYdfbAPNVhi2gE1G7MZx8PRwaGoj/aTN9MwfDfhu2l0N5aqFT3Q6k3e0ZLiHYUCxFjYSOOil57DrdwHC1ho5gQM/5RtQIJorHQ3/u5Ov2S005AUGrOpNmqkYTYNDJ9NIBbqPbvmjybMuzkENwkSILlWKlE3emLY/eJzLxFxQyUp5BvJu5AWqYfCAPQs+56P/CMP9Dw7S9EWTUrUo+e2f73v/PRLQKwtonZjkp0Zhz3DX5+mhx566flcy9+3wdQsjWD910cef5o6lxwRNRpVMLY9F6+Ddxo9JcyJgQaarycb8oueO3UNFykjGawxmu7/kDOXcbf5mJ02dUsjNaVmYF40TI3EKxyKgWYO++YfcPNpM0aDzW/8Hd31eNv2i3dp/9fSvAtyH3eXszT/AOfvTAL0PPl6PEDQoDhkgXE+9eOOb+fkYaI3QR6aq6HcU0k+NzDQwHwPgeHtvEh2CaAX/HpnN876B732biTKc+Ct5GadnsrazI6ewuNgwVSaYT/NXx0+GFzqSt1TlKoSVcWY8a2Vb34+gnU2PRwVCBYUEp4Ot9PQy3CZeEhQSIgF6s1s/mgcftrAQCJAUlCKDvWooiRB9irt+Nr0uu+tDWpPM7s1kevgg4dDNe40HBMgkX/c4bcN0MM+4ejw8Sh8tWuNqzXf9AZm56jdQAPDLJB4EYgegksDc1GXoi4JVb2Yymx66flctedBODpLOQH0RyUTCXDi6cdTnPBzolOtZlX2CU8lhSzDuZlDwzQ9lJVVc3K4HI5DcRqa+SvNbU+P07unSuJvoiT5ruy3dTxtek1r247elX0CeiNhm4jcNufmaeLy/emh+zB3yaIXcyo3Q9P0MA1e6OLwtEGqUXvQP+fJZRwt3MBlBn0aTMMsb4M7QHJz2+AFaXRRkoteptTMoaE5N6CVhJfDFwsOCVXvABeiXmQKb/3OGJdCNrf4c7pQT9qcBd0Fd0Cim4fTNfDqp4b7hmEAmss0oIny5SkN3XP4fEmyZWbX37lXqOAxGq28gUM37vhA5/12G4YdtXth6AMmjUIgKCBhq4nkMEAPxaFBeayAc2Mg1mDYK106OmyVJG6cqwEahu0cYLhM/JllJUDkiJMvc9Fjp3Zc/Igrj8nK7/Ir1kx17dbpVW1Hr0pdXiok7CW78xxgaHmorIlcC4TXwkBfbR1+O0DzMHKdCAn6KlwoBEQJ8uEDX93mmRje9emPuMUxWP0Gd5tBGq0hJCgEhaE37F0iBgUkkKDcKiTMMlyGl8rqcE50aa6noWcZmgGmAW0kBSC5a3T3OuFtwsPeBChsevXMFsmxZtMf32dnY+vf2OHDQMIQVA5NddgmgrJqQj24rMqx6WnmFz9sfhrqBk0l4ToQiv2E7zZVQYlSjwApGM1ENHSZN3HR4SgAgmxQCJgG3FUdzgokJwmtS7GBZp9ATyEZnN4FD4mzMTCk0RdOQXHAKSTca/jxPEqAtFbCdjJpoccQ6Sg0029k/RvdcxiifiE7NLkYngcBYrA2CceE6wizOyZcC6E8u/O08jyxgHM1N48TisHNfqgOGwqRCypDltsGbub1nTAMAVZVAcoATPPRIKskWMIh2bH2HBLKAgnbtO4GmFSGNVYYqgkKaJb71tLPFUI1kXKrTIBkoBBJ/dBebS+bL/Vz7m0oLBCNTi2+qwdLgLM5NrMkXCdcOmwlHvbhbSCQyF5yRTiaB/EGCXtlTYOiARNqSgYo0RNqd67oai3+nc+5/7CTXSTGoXw0eIoUpzfHcJ3wPlzOo2MiaHgbD3OV0HMDmg0Qqg7gqUiIbCF6gdHue87X2OW7fOfFYQjAVi/xweNEEVIguGvq06WHmpPefDEZd1X1QYPyMlwmCgnHxMpW8gUDcgIlKuzISDMbVlWc5bMcOGeJrMkb5VpPyfxgbyjn8NPpXXD3Sy3FNwgwJAokkMjb8DL8UCPFxF0DRuQlZyiRGFNKhjJ32LrMl3ldhxQkQNQsUDKQCBESet4J4T4u/RPMRtYgmmfUWh8kQuIKJFzG0nMrISSQBQQlm3ODZUAZRF7ksgZwWdh/C3Cbr3zf6RA2uI6MnCORLxqqkg0gxeBiSkE5JgKaq4BcBhIfKHuBhMsmlgJ4I2ROCUAACXvD1kSgARfqINfq1Ztvdgdr7u/g2RBg6kuI6oCA/uZxIIBLCAGR8kT2AZeHDQRra7gftsnmuiEBkZye9hzOYrgVEmmOrkPW6kEJMX3pR9znpNG0aFIgIyDI/lOSBQluEljO7pB9ggIkB3dhc6nhuYAQchGAAMi3FUA3yS6QhErPplGP3vavvsV9LOpbGUDKUPi2BGSVNUhAyMUxoSxE9hrACwQfRICJABEIJC4flRTclUNYBw1h1QCqISe9K2n7V/xjpQXhWtQUqfxRWYPsRcBCvNCUEE8IeIVPjrKXUFRyMjtfWMCACKiLYZXIUQFUi4aUeY//45H/4CUsM6Z/BiFQApFzuHXiRoMgRYOc4+Glu62aGoYCWx9w4bKVrQYg4agNSNSWGxv238JfOu/FkSVwc/9QZZVICNZA9iqXyl8UwpoggBIIgkCUX8u9RkR0hwl5g5Bk1Ehbhj/h71zrHb6TS0yPBPJEsBcEQrwoynXNz1RjBBBDZKf8SQWEHZu8E0sIZVxDIUrbfxtn/ans99rOdgPD4QgJXMfQWpBD8CAzfyVuQDDQ/WpNFIHw7URPyW5V1gT++/9ssxjAD4Ug5/yHok0qCWHVU4iW0RGHfrsPh4/7x6/0BXbDEcLU8wzN9y5+LAHiQfLf+cU/9N6ENUs8xV8EApHi/F+lrgeBkalUiKHu+s3s+/zOTHrCRW76sNkOYQxCQJEuedm2nR0WQG7VycVWxCh2OXaUsypUw4AaMSBTU7L2uOT5B4O2lFJsKIRwUSdLSBH9GdnFg+lSbDy0aK0Iu1ghu0XESXTIfxqUqBD8//8aIyJcim0FxnSnWi9wRV6gxBk1YlIBBgSGOP+Zr6WCSotKia4LQew8YdVAECUjAZYu+8g7qN74417Glaa7AGwgwOVab/HLPUApgzZXFFAMER3Hn2c7ATaVqlHIqMqqIwxyBe3M9b/nvWJYSnExxkjYCpBAilFfRkiSBQJLJhUGhEGJYv6TJRnZ/HcmREgU25DTgW9pS1GhZwkopNEIRuQNyEDZ762OKMKtKI6IRGtWftP1o5CciUTc0K6np+7cL/zy62cjgJKj3NPe56bxr/JmD3GHTQN2Qi0EWDRZ4n0PGO8GKAXANkvq4W9vl0Fn94QEdnPC1BdFWz/4ENPk6j+zViIvsDj/jd819btr/OMvM9upRinv9RcOmzvVKQ511BCIajtTU2Ysj1wYd0vJe3udp5zuYzeC3ZOVqysnln2Vh6LhmePOioRBSWF6x5Cer3S/x8x2sjMebj3bjyzNzR1xllZVEvXtnDAgYUBG7kFmxI1rYtpykTewdQ5KHRkIUuNapqYwIADLBvEgX62p7n5/Qr/rcqmGNHnQL14/KwFIrc99zEO5Od7y9XWWGRPJBonqCuFEuPQ/0hwTc3d/73R2VCUDYXAOjOpYVVggoEgAVnfqm21K+36/RfoApoBEo93qs60fDkNQmNnr1f5IM4Yv89VscjA2RBLUtCqwLEw7OmL/CYoDL73FqghjArAq6hu5wgJhDInM9IVpPP7/K5saKKAtIzqa7m7zVRwzY5dOPvnN3cY0Y3nCW/t8JcAJUj3sRMJuQkYWGOB3zk1Ut/hTf8VghJ0BI8ajZAxG5HVH76M55l/V19/dFEnnP70bg4t+z4N22a7pC5/4O3/zgLG9138UAjtB6k0IMKqTCgyyDO7f0KmZqKce6U1fawZKxfgV2Ii8dOQDjwFT3/Mevs3RM+WOLnnFPRjL7vcftGFmjz948TtirH/H///WDrCboCDRrMBgkbYzb2v7hMW+5ziawB5nRhiRNw9yh4ztymvsuWX6kW/5C7BUPPp6VpcASiNYNCkLU9Ox1xHdxLX2PK/+WjNgPJ4MFgLhJB7qPsZoKXu2n7CTwG6mV6MMmFQYKHNn35+JW5/vHNtDgC00dlaSWiDAWKc/JxPpnnewunQVSI0YVSAAmbrWHvfaTWCs/fL/f3YEUCDGDguMqO04731MKHz577LOgQ1INGkTGXCGjHLt5q+1jgl9n7MfrgBsAicaiyZL3Nn1M7Fue8PX7EvYzRgMQoDAVSLf9h/4d2pim/rjf6yMBBhhAzEGwoBcx1zrgEeeYLiZ17/LsAO7CZu8VIvEicvwm69hgt/+Rb/GoE+lPTZAUYATYSix3wFMuF/zFS46wNAAziGRNUoq2zWPYCb6OOtjHKKugjJWFiAwwtDOHfmrmXi3/Jy/NK8g64wqADuDVAGqcDt33P9i4p/5Fd/gW6vrzagRMEIAhra/4+0yEa98DXe1EALXUGKRGjAgDMIEGHDpLnkH3SSAhR/y/TeqqxBKbKIBgzAIYSjdHqc49YTE5/tXv7AfwhjhnLGUZAuuQOTa7sJfdMSkcOqv/9f5iIxFtoDUk0GAQQCle5Czn8wEfdL3/xczCnJObCBqGAoilQHseKjHmGOSOP/7zrdNkVQXIHowIi8DeLTj7HfEhL33b7iHBUKkdhUBBgTYGWEAi2/7CH0mjQvf5SWeSlIdu44TA8oIjD16gP9wT0zg+76ic62yVAMbkJwQGAGITAmd+PAdk8j+tzvPUXLUoNQoNGnKuU9x10zo2//s39lWJKozyOSKAISBIh7kxMcQk8o4y2s9sEOqsoNsoUfJtru97vAcTPRzX/+HrNxsqQKbaolCxlAIbvt3vismnYd98YNXCCmXtSj0bjS82Ut/MSaBD/ETbmAxhHqTSKRSKHTsuPL1BJPQma/+d06Yl6WqgmT3YAv2uN5fPWBSuPliF9l3bSKwSaUikXXBAVd5qN90AJPUoz/n/V20H7KUFECmtpF9lSv/r/2YNG76dtd32MZA2MoQZA0WxKmPPOB/MYnd7cs/xNFbisICU9+WoN3jtt/9OZlUbvqmF9tzcaqAcCLl7BidfseN/6+LM8k94ZF+xbrFNa0Vdh1RPGrPf/6vdsQXYNK5+UoXW71tfn6zhsggYULTe53/zv7hFY9kEjx/m9dcvWp+zVQpRoIiKdrTn/4qu97YjQWT04WVt3mNXdaNZvp94bYdDmZ3PPIjnriDSfPmlQfd5lGb5kajTqYMh8OtRx5397cdTGY1s3H7vR29uJnp01/lzm78jh6ASXd/47oVi1tGbree+mZv6NR33bKUBVZQOCCyJAAAsHsAnQEqbgGAAD4pEIZCIaEMbWLaDAFCWJu/Hx7ABlmmu/W/xN8EC3vOvxW/pv/M/0Hze1z+ifcT9t/898ZP6N5ORj/WX2G+xf239pf7p///kH/YPyZ+TP3Ve4B+lX9o/tX7J/5z///MZ6ofMF/QP6T/ov7h7wH9j/1X9w9x362/43+3f4D5AP5p/N/S39gv9vPYC/lX959KP/r/5L99vo6/Yr/l/4396/ob/nP9f/2X5x9wB6AHqH9NP5f+Lf7CeQP8//Gn+1/8v2N/G/mn6b/ZP2A/pf/a/1PxZZg+t/Mp9cft39l/wX+1/sf7l/e398/3f9V/ZXzJ+L39J+V3wBfiP8k/uX9d/aP/BfuJ6xnbobJ/rf9V6gXsf8+/yP9//a//BfvB9U/wv999Dvs5/yfcC/ln83/yn5z/3T2rv9p4t/nvsAfyv+lf6z+2/kL8b/+b/iv9N+2Pt6/Pf8Z/y/9D+7P+U///4FfyH+f/4v+5f43/n/3X///+v7w/ZP+7nsZfqj8/6rlzy5L+kEqJhEFtgJYz7D2RBJI+ukJl64YplhvUXrT6WwWi5hMGJnMIiLuRhSpyW0i2jFfC/UtCHwUt1YSmxpjBRKAIVtc2MLoH91XzmRmF/MEm7DJXkp8IcCjCJCWFRBha2cPP0UtF1QhoKvCAl/R9TlYaO8NV77YNeHM/v1g4/FaNuC2Zvq9NKujVfwq7efdt8ru3suX6tgnc8LPBlRR6UAqwU3D3xK9yH1Elpo0Pf+2frw0u6J4xMcZ+mL4rOnfqPR0NI79d40GY2wUvhTMr3Dms/vFWxiytLGIZSnonbTdxW4LSvxt6UzXvOoUAYU+QAz8W8okuUdIdZwna+rUWgFUc+YEv0nssvABd+GDxvWvitYIPSauvcfv7moma8aSrDbUXW4pzea2yWPL5qVMGB6PGqF3/pgA6c3t4mc7qlkgY2ubNdiu1t2Si5Cos/n7YqB5Mq9DwdikHSxtJtmFrWRFramvQfo44AVpchvrcDMyUHCU1BMVX7rUCjpw1esG0C17kZOXgHySsWrDCcGtki6z83pEzz71x6sKG90gdOTX6mbAIo1AgTFbuQn8+qQ15192PitgnnYuCbSPnwr6BG4CSRQZsdy7hNMe5h8XutSDZ4waOFBasPe/1P/k0lOykQhKnoGhwZnZU7wigJZVcDWN1cOoOXpUtRGQihavyUL0MaPFNM2kE5bLHCU/4R1tMYOLFa/i5Gf86WRU37ZVEfLvy3tHiRQQCyYBfIXsHZJVMUnK2fN0TExLdWEtRkm8glOiF3CwBJq72XvszcyF9v1SP3c/f+urVomI3EgAA/vaRoAvv2hCVEHpiSl9fhSGDWYdz5/vnKIdvPf1j1+iUHl1a4kEkuQa3XCXqcvGGv6IkvAphjJ7gcoozsacrmuM3MQgVvVMDKBWar7cPYmWmzG9crbp0xKcBGIwOQtksajxc8CGgKvM/Wiaa/pdYh4EDjEKQ2jXROzlIxxmePikXknJiVXb9j7Vy67tLSkBxxvC+6iu6x0BCJZnm/5K1cJO4NSNHMWDM0ydcbRCGqoa/Vn2cgUhwMKF8eGj4BIZbJ7fzHebXlQF1X5bhCzblJAsY+RMZawM0JsmcgrfNqTGAE7iBebNBj6jOX34/SuWQ8JymHS3ATZrGTOBmlRIOFj0RCOsM6RLZAeqWuOIf0cOI+LsuIh82xQB/KoPJ++aMx6Lrj/+Aj9/m47wgdkgX2RVsomqz182TiIPmEC7cSWHTYn4KrCsplKvzVbGPycyA7D9NCaM7jgPtTqq1AJEQmxmFF3O5b3VoAfse4YCPytWAIj1y9sttDvAMU1A+Py3YdygbFl6Yjx8Xff3o3NfzFGNwanoIKef+DcU1divCbY5Ctod9NEyPg3XrTilYtoy5WIqm6L5V8Vsjnth5zx+cWIm1JRD+WXY+mRVxcdJJapdr+Ii8+hBaWRC/rO0w3Kvz17xFLhdLjUBDiHRhpQUnocUYUHfCwgYUN5ChOyJ5BOmv8d441XFc5urPuf/ZNuhZeeTM+ELdQ/egFWJjgrq9b4GVoQn1Y/iPli6vI95+1e1pgluzA+ZbeVaW0I54VdEbKVbgc3ID9XP1ztsCij3JLpyMf+FHiVw2i86ymScE6yA5d8HqRnG6UnNLMdWEmRIT3RSFJnN3eikUQ3mXmmIzC4HBgn/NYwU7hrop1xg73rQ7lzhqaOh2tjdiJxKwpodWETqS+mvAlEs50ef1bgP1dspDyoMFZ9SD1zdk7pkQnYPDFtz+Z1ZSBbTO0xBc8jfdYlFIlM3n46He/5GQRVfRmeMqYUkAMslDfMTMqePqECLDDVDBi1UN0fJ1/U+6dBKg0/VxhiAAMz545NCf4f9mhY6ycGT4ifcNhASK9/UbeL7+oWlbdPN/OG6J2EC7o16aDTcULZIl/3VxG+xJf9Q0tzZmuyukyBdgFsWCFJYHLwnBL6k46RV3yhQv0pd/keiH7SSuoyamos07qS97gpo5K+xVdUrbI53Xcn/Mv2ZPyTeupKhqfk7Qm7z9A6ElxfgCoY/Lf3nam2DtqfPasdZfl20BL/NL/Lhqri8ALjwJZGMbyHlyBsptg1AP4Ly4oljJjVvLCB80vPZrXs5YspiCD4yOobNYKYbIsnqxKr9rr/XnIb2I5QCD30iMkFnt56DYNwGfNn9ELRnexLcA7i+gkLTIeMHgO9Et0zCC8TbMi3iMvG2fhUkvUhma7O/ox3QfSg613ZCeDHtjEXZGMMLxXrF5wj24KjhVdLvRXwPDKkrapoEjc3Tleul6pbFnAZqtRcfrFVC3nfCODXJlEQSpFNiaSzIMD7TGt1KLsnDU4K2XSxAK21uHs0Zdh30TeOoIOFSeRWM61etv3HKWx/ZPMCds6xtzNj2bSKsMkbsXSDNIiox/D7URhKGmx0PrbZXbTxwT6VQKiExMJEhVhfvOorKZZ87rbjlZPyc0g7+gs9MwMCk3VtX80xN9a1UKn4Z5JGUpVzQ59MSXTirZeR9iVeP6rKyGrC8wcJADisLi1s38uFQzU2Xv3PmyRgHkkbfFmXLhjLocIEtj+IQY14Km2JcAVlgPblEOx9ycjUnXy0j+AVVl4B9eNVk1yuvv0yGCcZYztkhBcMfeYxgscP4+LJdbrHpsPHL7e43NbuR8Dgnv/nhsBO/x19XxpAi9eVXdWOSV2Bc10qrl+h+vfV+xU9eHQqz16dw2KbBtCcAr2C84Yh22diUKcm9P0lbK+tEWqw5TyMAHC8y9sk/xIvPX2TSZu1x9v8UKyIt5+xQyruva7iuyM22oQvH8K0eEQIvmclYONAEI2N6oJT90RxQWO+0CdIxpGLe5Q+3wWXXg1++PEGFza7D4RU0UGKq2cXAMP77bOMwlLMAjoNSwWdZFx/f7avXUzZkbu6eNEZ4qwaFbFT3EzuSpbYV97SIWhBQkWlRC4EV//wEfthNM525nMx7eIqbzXdXKkfwSxg7ongFot3hlIvXQ1IxccQHSzDLJu0SGpQ6z1wh3g8oghVxZeIdkmiNMlvj9PL0iu6uf1JrfJYCkW5mHXnWIzgecOmTG3c/txTy8iD0DmwAfOYHSgyVF5bijHwmqFw/t3fiP5vZz3JSltPnZe2/w72ULhFbbP6nrAVMq8urcFwYIsIcGREGzQ3xGsAsKTh/XwEFL4HqTt2opO/H6h6SOKJitfL+U5fSK6l3cT51N3aBJEe6EOOsFSta0BvjZLZtKv5LqwkiT2WpG+tvv9iIAOTx7kTl9uGmyCa8d+eupko/2SB2Pgz95RJc6JoTl952Wy9UWuBN1sDFKVTyFerLuWarFmgfbNEgFPtR/qQWl3Wt3rjG1yw/ZacouXraLmzX+OFQlzeyRbtvaq+v9InV7xM4PbM+N4MGYb9xZIqXPDLChTUalBKjpYf8ka38cn94+k8+TYzUc4TOQ+6GG7nEUm7jbXWDtVLkilrZvUh1MbqwTO+EHSOvEtMJCZsFvcdAGtku25cYrW6GuM0VYggkfzaOBYQS+0IlsOG1iZ5GECnraUWD65lJf1Ct6IKXBTOGdTTKozeGsJK22vHmMT4ohk45mmLcassezBbrQXzID+vAwFtJraQZgHaV/RnpR91W/u85VLIYChdz2uurUR4LVAD/yv85dDZSnBFy7h+73NkLMguPZ8TUWcWqc5fMDeZwFsj2S9YfZGXC5Ag6OjF4RQwESBP7lZWHUZFYNAI6ApN3awXKTyIgJNtiPiHe/ypp9/amEa4j5dfTCE9rGwclaBGfEutdKpSOvEMAqXZpARgYDkBOrjZKEW2JcsddvlyNZkIZXqJ3uukOSwhNbHdr8bzZRHNuPjiHVYLgWnlurmgZ6/GEhc/1jjY7M2ORsW4jY3d5LZs5t5hup/UCPj+9x0I1bYz5PftCnSjCuAmRc2VAPPtCem7izBqrAX5asoX0yIRnoLUrRzL6QdZjQC5XPM4HtcTcm5du2NkouBvnGfamSOi63PgP3HJQFn3xxD+YHpc9Gs8MnQmKyDukIQOQmi+3yRqWNW5XifnXQLij6DPQNLfuGP+G4CcGT/jZwDYbzF/7ZtObfSVCEhmgunGiB8nlBhLrnH6RimKjpt4n1211pT0XZSbqvVr5+RsYFLZlEW1G06xekbKxiVyIE1yPYhS1bzU8hCRmGPwmeFDFEwk+dlvmKXnt4iRPjprI13eEFht1N8vvMGlrhXWktGp+m4j3q+3fc5+vssmYAMcG6Q5QRZI1rUc58nuaWnNIamrCUBXGW8K3BNktUOrtQ+t9X8rQFiZakiseEx7XCYI3/5oJngaoJk6Tf/+nCHbXeWnhQaoU/GveqEJ0TbXJRSqtwruJueaqy2Xc3NSjqTkFHzuDNOGT+U1eLstkbXUatl1Ovl5+/R31B100huDUa/csiP74OC32bliMehAzOs9sIteYmn2q5ooIYYp1tbvU37WEylhwCRc3mbz0zcXuEI0ifsQVaqlPXPtw5yMcc7MgYYjOap+17aNVAkHcb1OLKAnA1E9HB0ZOmma86hm2IO4iUeFLzFsW0JS8Zc09dIwBD/0O5iNILYc+Wf6098U8uj33+8mycXb9xyUEmpPs3od6dCJyEG0dDP7EXWO/xTDhQVf/kcf5lioxPzmHhuhqAXXrOKxVaPHEuRMcIjPs+OgaxnTMKUwgUiOKxCiksyUiJDJeAYkwpPR7SLHgBbCaiThqtjrSOJId6LEJ+vZVaxti3cfgv/uM3H0malbmUGg25divgYVQCLETg9oC6U0+58w3VU2to99kHYhG2ER66fU6toUEwuT91dzw1rpwt7b3jVfJ3xKs9cGrnxVaLxODeNhuJn8Tc8WmuePlbkVbzGoozSYA8fmRbsdqOwry04ikfANAhInJn0jE3HssmB3RPjjGMpHrMXlnx37K9vwvVE7JZqrBEMJHtwu9QsWJE0f7HRbXL0Ph33JrbtwuDX03cG45UWlQG0OrpKpfVCSFv5xSaE6qTNI+w2WIapEtjOhnKu4EQJ2FUOLcyoVdXxOZSuaqGnpTfcbt/rLU2475lYLW+/kcaULnbkzZOlOl5SmkQM1N7wvX9RUaIWdWteIM03V+QU7j5ljkVpckLUb4hBmkxV95v5YfIrLE4MRVeZT4ffE1FbwpkgDoGzzC729Qq+pGaIry7AyZ1GNDMqK9p7bFnAT5sOOGWGC5NB7kba3UcJNIvZhxwxJwOYuW/lmz+H0zJWTY0ciG+ES/CYWzLQ8ZPhmtcr9d8qVoIBOtH6hZltlxuhs/oU7Z3A+g4TL69PH56+k3OAt4Fz4CNVR0BhIiGT2n2Clr6WasvdUav/BoE0wDUgq1iD5SQLfZLddeUXkBeS3nLQ8yifhuZLukdENqdiWsoevrhR48jxmxU1Q9mGM6U2je9qvZEcEN2q7Wf2mQ6qNUbNQU4ZT2wHOjUCuvUnhxkxma/BZG+6s28zUQ1KxQZPCj3ewFmGx9PhuAAWQMQrBTdTENLikL95UcVqkPlpbnN1YCKaky2sJWm9KJ2/uxQAPnLCQxr6rxfUmZZzkT+/0bgwd2bbvCq7M3vitxsE0EdxVq8uIbhmIrLfejHYGoNgtUHIgJfHPZiE2Gc9vOABaCNTOopxtMYQPzpg43RyT/rCbHJuR6Ll+tfw6hrvUKkx0qDC68oIoaHjiVyVd83kw+u1K+gHCUpnbBKJ9OieKwswCSUlGBOlIJdPCqp6jiAAtHljZheAzPzvkeRYfN8mi/0587manNcg8rlqVnHU/HhXI0SCosrj3DWRyhaOxdMUuvYv6m29MxMlWZ0tYKOpWf/gMKiGT69bReR3jUcqVE4u6PM6g+uaFJCQ/lwEB6roC88U1GM0T16Ii4f3MjImXoO27S3CdTjxVwB6xSDzRPpZVYIu9Ue7QsiMEBwf4rzlSeIafRLIXD22z1ezratdCdQRBtV3xiyuOI9jaCvXKpKz0VGP3enfiMm8kypnACpDu8ciBBmAiLN+SSx/wQkMWjxO9kE+HhN2BkmDYHg8MmNt5pery+PYMWS17MieX6ihnQrgTLRrDBagM3g9u49Yz8Ue9t7T4hkY/RQXqo1TFislEkb32Zjbu//9Fcnp9yXsvDNE/zkX7x3YTP552TbcDFePiX3o0IqI/o3N1Vd3+1y5lGiDIfJ5biPrFBnRYkdxjBIIrOPL7Ba+kMfpLS/YwrUkPo3VGbJ3mXlu4kCizjThB66k++efUXLlYHcyGOdkXTZdO4tFRtLwP775/ududpRfiEh2hicu9Ob95wPd00Y45kGoWAPcUwyFYqinNUbUdBAixnzb4tnH0zuCz5G5lbGt/DEPTocW5FmrQ1a/Xa5npPADe2uWpR3hdIeZV3GLj9ppV0weqZD2q8YNiFlTSLTcLfwOSYuLCd1nxYltj0gipZfq+qgp2yw62Yg1evjkyhOB/NQ8RfpBNbKRhAQslwxsOIB1Cj4EpvofHgqw62ge1gNg/kf/0ydXGk6cjX+BBt7hzpYNHBzmYEihe+oacMPX7fA2YVpErMs2Cw4huZIFNXQOpSQJhootL9CaToutPgwgeGCwzWH0tN9OnQ2fxcxvk0qEoH+sUzJdU4KtF8DmnZXQguJKKYxrNd6HSux/U9pDmimyUYe9zqv4uFMQsFJnwQpWOIZzQGbcqwFl/MvFLcXw3cPliVLdLRy09A3G8uAnE7GovPdfZhVDQRJtUGDwfcHXxzuvbpt6lDZT89gBmaJpuxWtWF9lQneyYlbuel+3ONRM2WrGgNHsEx4FD5wfvJcPUeROjxdYkKIFP+1FMaOX1ympPUQszsurzfF95o3+vPIsA1E/pwrIYFc+ThP5kqk2QJCBUTo+9cOc6yM0eY+dv5CZhaKq9kjtgvWcnAr+dSrEm9e4+LeX/p9SQZc+cO5H6UlzcFJvsNSh7hH9AdnweA9IqRmOB0n5TwWuJtySSCZUtj/rfVu6NfoKja9aomNUDbFK1LtedLXAKJWC1dfBqLSVyMxYxUX4pz5veUh8FWWQR2aHBXrM70TnTT1O5TICdit3F21oTjFqVIhz2KMCaaDvGIDSzTOWhxGYyjxCmjK7mTqAbfgA9vK8f09+64nGFuz5yZGCkZi5+7mEe8TzWkB3wHbazqIumTosBotfxIZJcj9yTg9CdOSym2KVVhwx9iE+cMvQ64YlXyNWEpgsszUe3c7FzDcmHGNnkrSgXhIq0JeVTMo28wVPermYB9/ByWVziHlsGTv/w2iW7IfnsGKhCmewy3ld+MgibEwDHM44HPm6SgBL7Ddi1PmIGygrN42lylVXgbRyn39otIeEGUeub6tg/RW9931vjg59QS2Llh7vQjjd15VbdqO8eV/6FsHk+SvyqFZi1mf/wh+grtBQbFreCRTaFj8obLWY6qBAvgqJ63s4Jvbw4XWnfzRcLsbc76cDqqFw9Ufi70O0peeH9X7l9flVUwEF6GZmY1x3Dnsi5WSDP6M64nBVqLcOWkVfTfPPpkxVsGCufEKqnehaOMMEVYTOVnc6UxP3oiuTb27PiCvmCVNScm3nswziTUoxbapV5V+Ig7FovwE6sUaqpOjYbwK+4l4Yw6GhWhYNbOYVNDwBzAL4SRmf7vJZ4dKmsDtujxrPSA6UggnhvWcqbk5n81FkJ71f7rde1i/Dvj6mBu9UN+zhpsMI9XjseI53nMJdVy3EGBk+r/MDod1/hJt4EypsRqvWxizdj+qvwp/O3w9OK7W9pchZclLXEdZ+Ywlgoa5nMc8Au1G/JATyLc9Fr6sFt5LBeQyLWAn47n7JZEzRc0vfb+uVXjiaiHBShNfJ9Ts5yMTtU8jmmJequc2YwOaEs+gDseBvLNQLOGVICAk5ZmES4nEy35Cwe/II9MTiLXcCQgSbiUo1PI9rI4ZHE1dZ7yzvUkeT2Q1tWi2iicjBnLn0AQHXhXeSHfW5fo0vwXfcaGPKUo5AsBSIfqIWNbXDB3G5lvYZ7R7GUdvhcv1Yk8U7n/o9p0n/N4VXWy2x3TPdoQn6cA9eKgSoQXxEudrfv2JghjBd74PQiIwHloxcOfSO3ieFWIVDW1eOClB0pO6yISrkBO/+2/PrRqKrzYkPhvFqAgX+f7kJIKUFJl9hKdUY9WTyYV44xDm67bF3iHPQGMKrJLEcp/BTJk9ALVqyJOBr/XDqluIHQBMQ+GdN45tAZN7B+dypS8d2JYgxMn/+Vn6tY6LM1F2mQI9ifluzY4HTwzGYjdFqQ9a7r5VMSEU9ArLiZ5FC1lus5BTgfaTwptr3j8XWAjAmcpxLK+h15FTI/MncH77t8vZPzsg2ltLkxTsQiFr4F869zG0ruQFriBxd2FJdGlAZFDAj3Mj1mZI+1eErDxp21nlTzDmz6/k3yWQVfILaL6etSaGKYUFoVaI+oUwm/EMUhGdbJskutThoXQ33baSFljKq64dv4oyFDFs6/YN5a9sxH7cRa2bKML20PB2LMh9kk12etIyW8t+Yuiw0EMJWZO8pwVEqh1nj5hISA2ZpIzXDznrCpDSjHcBaJ6EpqwhU0E7QwBa809GFMbEKF5hRKhTCMr1M05LDwiIdKPpmLGm795svTrRH7GGzPEJUVYLpb11mSMuumLnvi5ga0P9l0DyinFk5YAcytgKyFMOH+UgypnMuKKnb44yiaFxInjxAVSkB0dqzIVqIzxDe5tahE7BBBnYzc+qqn2xTkIjVoGX5wT9sboCxY+5qbeMLHGOttSqs+kyWTfVtEwHApMK1QXgcdkJ0gAKT070l4UYqySePxgCw4Sn4NZtxECdvKdpqGV5bhMbKTFrd4K3pRaC9wtCLVywMeXL7JAiMxaS3GbZy8bzE96RBoe+cDuRkghlMQO37mJTudxoJCKatHCdBw3R8dRKMNwJ4g6bh2OS+DiKQ5qW3EMx/H5dG8eu3DW04yp+pbfH8MShrg4qhCGt0LoHa+8lO2ZKNnjSH8/CXuaPqDWpBVt/CAjVdRKBv2mfU+lK4afydMfkZX+u295y1P5Vs6VfUxT6t7VjfSyjnEfwIu4lrPVGksDACeegScfvQlIvYSlNwxJ4US2SVpyvKNG1BpAPeJhQJa7ge2qGePraVidAycMy+53vLqZqHuBixSGOqmFE4YnD5y7JeW0nTs7CT0Q4AzJeaIfxs3EPaSh1k+v6YlUWVLUdc5qGsFHOQRd5Vf1kx2BI0qUzTJP5lpZ8frtoUEN60rLW7sAtTel/ptFqm13hGpBvyKJP1Lj0oRTyimCw5NfKTa8PYgKS+9Z2LEC3gBZ4Es90l9PAJkTrJ5H8OlAVQ5LsJMo62c151dqd83qWDY6jzq3RVBlJeZ8s7/7BZGEwJVlJIr46zdewntjAFaJ37qoiQNlR2Q4+rJ7rOtVPUhqmaCZlUrRdM5fjXyL6FSCzLxg2jA4u0mYXYq4NLUq81TVZXZcQUVriH6JGpnDrhXgQW6az30bQssltGJo7FsbnGAEEUoQ44IF4rslav5h/tXP+yro5kJ9QANNg069KED+fdZ8G+5Xe/BBR8kVn3dKXY9cB/0KJzK1Lgn4peHmdWMqZvbJ2DYXocwUKF45GQDi+QKiZF+SWA8JQ23IB7PPId7uugUB+UpmfuNSaORM4HJPgSu5VODkXY1IbFLUcAdNKOp6MPdSCK9MVs6/a5n5KNnDFjf3HnGXbgwZZT3admeSfQGTq966otu8EDBmj8AGm2/jKbR6CTDJfl5hgxGO4BbSOdzp72QOm/GqoiN5HTymg5juQOYb/65p5SxrZ30JpXdKCsXEjsCHQ9CH0bLjqGQV+vRkMHKzkMYpIRU26GRoNufFRx8tWnsZsQkd9QhC607Z72W44jdKCki28hhtkKsIj5qGu6vLuzmDHXjYgXTaPBVVbFptTw2sN4spMVwyxvvWeVsmHW7gwXPIy2OphlYLZ9v1RGu8V7QWrsgHCMfJf5wjlAM04WkrKAxdZneEhbTSs8FoRRx4AlCK9Y7zysadLVCF/W/02zgzKz2ZS0VSffAUYWL+G91K5Z9yp9l1TfwAAYkSrVTFPI+BtxfKMKG2bsjiT+MfSF/AcaYKyGX4kp8xOrI4B9pImEgWWfxyAND107m4Tm89sUv0slWUztD71L7AXqFRGJMbGXsxt+VsCW9ROSSRC8BBLSr0u/BdTjFHZB9pT+pxHykPsbD6uL7dpgk7riw29szggxLGC27Dey8awqq5Zx94EDwhVX6f2+0igOC9EAE/9tYoPLHXCmFchJgW7SoBYYvGO9gNwP9PBMpbabfOAegJ9LR71wGRjVBIBG8rerPvXpAdh2ONdLoI4M4d9qZKkSJtaujqiJNC274CsGr7Piq6ihx9nmyWJiL42X4Gifrgg6H1/uzHhzwgMvY1VPADtpGFXdu3WCnBesYqZjVySQGrqS/ASlb7GFqzfjOVE0zDLKs7SHxzVn7a861iRaZ9cwAZEfUUQBzy9Pg+Btym2VPXKEo+PWN/vXowB6PPSkhApeBrJIEV+NqKovaBBHAtVx4yivsVUBh+6IjMWEywlrNX2tf1XRw/ybsLKpXD4UCmeJLdYYp08GV/y71N6ccLCrJ4M1849t3Qyf+8xA0Vi4zOwgF5PYu2Ueng0rOz95K0pEG9nTSjsrysHxqwVZ7pgkCQ0rt+SQSQ+jhg/PZ8sPlpuJ+z7wkWZrP3ILA0rRxotOoBMlRPiLy3pRre6LMV8W+NDm0vO6Obhep+/eVkRHqKuOUtPuUhrUWKwoY/wvCUeYDflOS7Q1zQeJin44HJW/slQPV+I6/27IQs+avh0h9+P1NXhm840aCHL2/3b5Yku8qA5/iNmf/gMn0odmFHY3DPpn8xxBLvMo4x3lcW7DdEAXJYNPDoJqVxuYC+EmywaqfGMT/hZspG3yJbbQhHSLdbviMaLnOZoHZ0pb3fgnpJvf1ZV8RX9DWtAaViQD5CjVm1+NuCvKCiuthy/ieyApAQNf42mQrgQ5DRG3+FYgd99UlEvjsGsEF2+Kk4sMpjaGv0qDQMLCSHGXWmBiBBr3OOmySoTb7cZ47yMHy3G/Hjf/sc2NdRUQM3te1UNW3KsjcMvHnoINmbmI3n+YuVmLhIC3luEorLeeIHGltDsPzHthkGwb4xWIvu1Ey72qLIQqCu58X7gmfOf+Cjc/NRW7jD8+p0+nqtWJw9LZtDg3Of9AYcCg0E1FSD6oznqpLgr7Zo1DQ6hl9zw7SyfO8bD0lcBvOnf8gr3KNolf40PVBD8xB+hYBx4Ac3dnMpxmyAbbsG9qPGatPhgX0ZFmIL5JG1sxqw9qpHx8kbgw9yrydRfSBN7kAneBQi8Ahd0Gl4cym+EbksYQqCw8sH4Y2MK0jOQAuOlHGybsxne/3M/+Xqexq6G4oyMC5WskgHEfLYYVKs+9y92d2GZM6j4c96RIv/Tbt/ISUdlPFyVg+iKru43QQMbrnRkEDR/1r6XtA+9I3/Z6DEtfxB/O4nG0j8cOTFxaS9uJxXhoTFuVKj+ctlCb+x3zd01Ox5n4MXxccrkpyD/qBLZA2fx++bM2N3WyGXyLOotxORLV9WSzhqUioHF5LOx09eapP8pHXBtXyb71Qu0KoWZVEnpkeHmk3z4SMErheda76kbJK1K4vQpl0qK+gW1eTZE9TAWq70diyHH0mPbs72swuDu66sroCqeFZmxn2+SLAnEzZKwytXUIUzzIST8a5A3ej2/CapFB54I6HAaWtsPXahgnvfBq947CqB8k6bD82zCjZxgR3gfqWyEgMVhAv+2i0HuA9Kyg2IuIiRGHbq/STYhWY6aZRmZZAEsUIIPt/J79NvDxAxxrZElPannAKFas36FT4N8PHXrTSUJrehsp0O/SpWZNyxA57TzjLdwMHKnCNwS+7xIKxTltGomlwhysQ45W2lFqHKte1/dni04EIVW8a6KrMTiCS3Bmz3RRBquqwOXAHYCLgL5JHR/sIZLYJpUBJAIGoxmHlU0d0HE/n7Pr66lK7GGkOZh+qYIW3unGWxTHxhiEQ33l5zne8yRDkMv/zv0YaXox+6cKk9n8TC1mdnXHtbHwweI9AAAAA==" alt="Gilcar, desde 1972" width="183" height="64"></header>
 <main class="wrap">
 <ol class="progress" id="progress" aria-label="Etapas"><li><button type="button" data-go="vehicles">Veículo</button></li><li><button type="button" data-go="schedule">Agendamento</button></li><li><button type="button" disabled>WhatsApp</button></li><li><button type="button" disabled>Voucher</button></li></ol>
 
@@ -178,6 +243,7 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
   <p class="hint">Escolha seu próximo carro, agende uma visita à Gilcar e ganhe um Voucher Misterioso: o seu prêmio especial!</p>
   <div class="cta-area">
     <button class="btn" id="start">Quero garantir meu voucher!</button>
+    <p class="micro">Leva menos de 1 minuto · sem compromisso</p>
     <button class="link" id="replay">Rever abertura</button>
   </div>
   </div>
@@ -186,15 +252,68 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
     <li><b>02</b><span>Agende a visita</span></li>
     <li><b>03</b><span>Receba seu voucher na loja</span></li>
   </ol>
+  <ul class="trust" aria-label="Sobre a Gilcar">
+    <li><b>Desde 1972</b>mais de 50 anos de tradição</li>
+    <li><b>Rudge Ramos</b>São Bernardo do Campo</li>
+    <li><b>Sem compromisso</b>visitar não custa nada</li>
+  </ul>
+  <div class="ig" data-ig="hero"></div>
 </section>
 
+<section class="screen" id="vehicles" hidden>
+  <h2 tabindex="-1">Escolha seu veículo</h2>
+  <p class="hint" id="carsHint">Passo 1 de 3 · toque em “Quero este” no carro que você quer conhecer.</p>
+  <div id="catalog">
+    <div class="filters">
+      <label class="field"><span>Pesquisar por modelo</span><input id="search" type="search" placeholder="Ex.: Onix, Corolla, T-Cross"></label>
+    </div>
+    <div class="chips" id="brands" role="group" aria-label="Filtrar por marca"></div>
+    <p class="hint" id="count" role="status"></p>
+    <div class="cars" id="cars"></div>
+    <p class="hint" id="noResult" hidden>Nenhum veículo encontrado.</p>
+    <div class="actions"><button class="link" type="button" id="moreCars">Mostrar mais veículos</button></div>
+  </div>
+  <label class="field narrow" id="freeCar" hidden><span>Qual carro você procura?</span><input id="wanted" maxlength="80" autocomplete="off" placeholder="Marca e modelo"></label>
+  <div class="actions">
+    <button class="link" id="help">Ainda não sei, quero ajuda para escolher</button>
+    <div class="ig" data-ig="cars"></div>
+  </div>
+</section>
+
+<section class="screen" id="schedule" hidden>
+  <h2 tabindex="-1">Quando podemos te receber?</h2>
+  <form class="narrow" id="form" novalidate>
+    <div class="giftnote"><img id="giftImg" alt="" width="44" height="72"><p><strong>Seu prêmio está esperando</strong>Compareça na data marcada e retire o seu Voucher Misterioso na loja.</p></div>
+    <p class="picked" id="summary"></p>
+    <label class="field"><span>Nome completo</span><input id="name" autocomplete="name" maxlength="80"><small class="err" id="e-name"></small></label>
+    <label class="field"><span>Telefone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 90000-0000"><small class="err" id="e-phone"></small></label>
+    <fieldset><legend>Data da visita</legend><div class="quick" id="quick" aria-label="Atalhos de data"></div><div class="cal"><div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior">‹</button><span id="month" aria-live="polite"></span><button type="button" id="next" aria-label="Próximo mês">›</button></div><div class="cal-grid" id="days"></div></div><small class="err" id="e-date"></small></fieldset>
+    <fieldset><legend>Horário de preferência</legend><div class="slots" id="slots"></div><div class="vip" id="vip" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7 5.5 22l1.7-7.3L1.6 9.8 9 9.1z"/></svg><p><strong>Horário Premium</strong>Fora do horário comercial. Neste horário nossa equipe estará te aguardando exclusivamente.</p></div><label class="field" id="freeTime"><input id="time" type="time" aria-label="Horário de preferência"><small class="hint">A equipe confirma o horário pelo WhatsApp.</small></label><small class="err" id="e-time"></small></fieldset>
+    <div class="actions"><button class="btn" type="submit">Confirmar meu agendamento</button><p class="micro">Você será levado ao WhatsApp da Gilcar. É só tocar em enviar.</p><button class="link" type="button" id="back">Trocar de veículo</button></div>
+    <div class="ig" data-ig="schedule"></div>
+  </form>
+</section>
+
+<section class="screen" id="done" hidden>
+  <h2 tabindex="-1">Está quase lá!</h2>
+  <div class="mini" id="mini"></div>
+  <dl class="recap" id="recap"></dl>
+  <p class="hint">Seu agendamento está preparado! <strong>Toque em enviar no WhatsApp</strong> para nossa equipe confirmar sua visita.</p>
+  <p class="hint">E tem mais: comparecendo à Gilcar na data combinada, você recebe o seu prêmio: o Voucher Misterioso!</p>
+  <p class="closing">Na Gilcar, até sua visita pode virar um presente!</p>
+  <div class="ig" data-ig="done"></div>
+  <p class="terms">O Voucher Misterioso é entregue somente mediante comparecimento presencial à loja, conforme as condições da campanha.</p>
+  <div class="route inline"><div><h3>Salve a rota até a loja</h3><p>Chegue direto, sem perder tempo no dia da visita.</p></div><div class="routebtns" data-routes></div></div>
+  <div class="actions"><a class="btn" id="again" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a><button class="btn alt" id="ics" type="button">Adicionar à minha agenda</button><button class="link" id="edit">Corrigir meus dados</button></div>
+</section>
+</main>
 <section class="route" id="route" aria-labelledby="rt">
   <div>
     <p class="tag"><i></i>Venha nos visitar</p>
-    <h2 id="rt">Como chegar na Gilcar</h2>
-    <address>Av. Senador Vergueiro, 4647<br>Rudge Ramos · São Bernardo do Campo – SP</address>
+    <h2 id="rt">Contato e localização</h2>
+    <address>Av. Senador Vergueiro, 4647 – Rudge Ramos<br>São Bernardo do Campo – SP<br><a class="tel" href="tel:+551143676767">(11) 4367-6767</a></address>
   </div>
-  <div class="routebtns" data-routes></div>
+  <div class="routebtns" data-routes data-contact></div>
   <div class="map" id="map">
     <div class="mapcard">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -205,133 +324,112 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
   </div>
 </section>
 
-<section class="screen" id="vehicles" hidden>
-  <h2 tabindex="-1">Escolha seu veículo</h2>
-  <p class="hint" id="carsHint">Toque no carro que você quer conhecer.</p>
-  <div id="catalog">
-    <div class="filters">
-      <label class="field"><span>Pesquisar por modelo</span><input id="search" type="search" placeholder="Ex.: Onix, Corolla, T-Cross"></label>
-      <label class="field"><span>Marca</span><select id="brandFilter"><option value="">Todas as marcas</option></select></label>
-    </div>
-    <p class="hint" id="count" role="status"></p>
-    <div class="cars" id="cars"></div>
-    <p class="hint" id="noResult" hidden>Nenhum veículo encontrado.</p>
-    <div class="actions"><button class="link" type="button" id="moreCars">Mostrar mais veículos</button></div>
-  </div>
-  <label class="field narrow" id="freeCar" hidden><span>Qual carro você procura?</span><input id="wanted" maxlength="80" autocomplete="off" placeholder="Marca e modelo"></label>
-  <div class="actions">
-    <button class="link" id="help">Ainda não sei, quero ajuda para escolher</button>
-    <a class="link" href="https://www.instagram.com/gilcar_1972/" target="_blank" rel="noopener">Siga a Gilcar no Instagram @gilcar_1972</a>
-  </div>
-  <div class="pickbar" id="pickBar" hidden>
-    <p id="picked" role="status"></p>
-    <button class="btn" id="toSchedule" disabled>Agendar minha visita</button>
-  </div>
-</section>
-
-<section class="screen" id="schedule" hidden>
-  <h2 tabindex="-1">Quando podemos te receber?</h2>
-  <form class="narrow" id="form" novalidate>
-    <p class="picked" id="summary"></p>
-    <label class="field"><span>Nome completo</span><input id="name" autocomplete="name" maxlength="80"><small class="err" id="e-name"></small></label>
-    <label class="field"><span>Telefone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 90000-0000"><small class="err" id="e-phone"></small></label>
-    <fieldset><legend>Data da visita</legend><div class="cal"><div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior">‹</button><span id="month" aria-live="polite"></span><button type="button" id="next" aria-label="Próximo mês">›</button></div><div class="cal-grid" id="days"></div></div><small class="err" id="e-date"></small></fieldset>
-    <fieldset><legend>Horário de preferência</legend><div class="slots" id="slots"></div><label class="field" id="freeTime"><input id="time" type="time" aria-label="Horário de preferência"><small class="hint">A equipe confirma o horário pelo WhatsApp.</small></label><small class="err" id="e-time"></small></fieldset>
-    <div class="actions"><button class="btn" type="submit">Confirmar meu agendamento</button><button class="link" type="button" id="back">Trocar de veículo</button></div>
-  </form>
-</section>
-
-<section class="screen" id="done" hidden>
-  <h2 tabindex="-1">Está quase lá!</h2>
-  <div class="mini" id="mini"></div>
-  <p class="hint">Seu agendamento está preparado! <strong>Toque em enviar no WhatsApp</strong> para nossa equipe confirmar sua visita.</p>
-  <p class="hint">E tem mais: comparecendo à Gilcar na data combinada, você recebe o seu prêmio: o Voucher Misterioso!</p>
-  <p class="closing">Na Gilcar, até sua visita pode virar um presente!</p>
-  <p class="terms">O Voucher Misterioso é entregue somente mediante comparecimento presencial à loja, conforme as condições da campanha.</p>
-  <div class="route inline"><div><h3>Salve a rota até a loja</h3><p>Chegue direto, sem perder tempo no dia da visita.</p></div><div class="routebtns" data-routes></div></div>
-  <div class="actions"><a class="btn" id="again" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a><button class="link" id="edit">Corrigir meus dados</button></div>
-</section>
-</main>
-<footer class="wrap">Gilcar · Av. Senador Vergueiro, 4647 – Rudge Ramos, São Bernardo do Campo – SP · (11) 4367-6767 · <span data-routes-inline></span><br>Voucher Misterioso mediante comparecimento presencial, conforme as condições da campanha.</footer>
-<a class="float" id="float" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>WhatsApp</a>
+<footer class="wrap">Gilcar · Av. Senador Vergueiro, 4647 – Rudge Ramos, São Bernardo do Campo – SP · (11) 4367-6767 · <a href="https://www.instagram.com/gilcar_1972/" target="_blank" rel="noopener">Instagram @gilcar_1972</a> · <span data-routes-inline></span><br>Voucher Misterioso mediante comparecimento presencial, conforme as condições da campanha.</footer>
+<div class="pickbar" id="pickBar">
+  <img id="pickImg" alt="" hidden>
+  <p id="picked" role="status"><small>Você escolheu</small><strong id="pickedName"></strong></p>
+  <button class="btn" id="toSchedule" disabled>Agendar visita</button>
+</div>
+<a class="float" id="float" target="_blank" rel="noopener" aria-label="Falar com a Gilcar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>WhatsApp</span></a>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
 /* =====================================================================
    CONFIGURAÇÃO — edite somente este bloco
    ===================================================================== */
+const H = (a=9,b=20) => Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,"0")+":00");
 const CONFIG = {
   whatsapp: "551143676767",
   instagram: "https://www.instagram.com/gilcar_1972/",   // destino do botão "Ver detalhes"
 
-  /* VEÍCULOS: estoque copiado de gilcar.com.br/Veiculos em 30/11/2026.
+  /* VEÍCULOS: estoque copiado de gilcar.com.br/Veiculos em 06/12/2026.
      NÃO se atualiza sozinho: apague a linha do carro vendido e acrescente os novos.
      Formato: marca|modelo|versão|ano|código do anúncio|nome da foto (sem .jpg) */
   veiculos: `
 BMW|118i|1.5 12V GASOLINA SPORT GP STEPTRONIC|2022/2023|5827228|12_111746
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2025|5660068|1_114915
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2024|5613764|7_112825
-BYD|DOLPHIN|44,9 KW ELÉTRICO GS|2026/2027|5766620|1_042753
+BMW|X4|2.0 16V GASOLINA XDRIVE30I M SPORT STEPTRONIC|2024/2024|5853776|14_111851
+CHERY|ARRIZO 6|1.5 VVT TURBO iFLEX GSX CVT|2020/2021|5853328|10_053748
 CHERY|TIGGO 5X PRO|1.5 TCI FLEX HYBRID CVT|2022/2023|5714582|16_042231
-CHERY|TIGGO 5X PRO|1.5 VVT TURBO iFLEX CVT|2022/2023|5613802|11_031300
 CHERY|TIGGO 8|1.6 TGDI GASOLINA TXS MAX DRIVE DCT|2023/2024|5613816|9_030425
 CHEVROLET|EQUINOX|1.5 16V TURBO GASOLINA PREMIER AWD AUTOMÁTICO|2022/2022|5613750|13_112453
 CHEVROLET|ONIX|1.0 TURBO FLEX LT MANUAL|2023/2024|5756020|11_035427
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LT AUTOMÁTICO|2022/2023|5736145|3_030755
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LTZ AUTOMÁTICO|2023/2024|5613778|12_100325
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LTZ MANUAL|2022/2023|5613752|2_111848
+CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2025/2025|5851701|15_034358
 CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2025/2025|5771376|12_052137
-CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2022/2023|5761367|12_102654
 CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2020/2021|5713828|18_111514
-CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2023/2024|5680777|15_025303
 CITROEN|C3|1.0 FIREFLY FLEX LIVE PACK MANUAL|2023/2024|5661924|11_103031
+FIAT|ARGO|1.0 FIREFLY FLEX DRIVE MANUAL|2020/2021|5870311|1_010427
 FIAT|ARGO|1.3 FIREFLY FLEX TREKKING MANUAL|2025/2026|5613731|12_103342
-FIAT|CRONOS|1.3 FIREFLY FLEX DRIVE CVT|2024/2025|5613834|1
 FIAT|FASTBACK|1.0 TURBO 200 FLEX IMPETUS CVT|2023/2023|5707267|16_034302
 FIAT|STRADA|1.3 FIREFLY FLEX ENDURANCE CS PLUS MANUAL|2023/2024|5763224|9_120228
 FIAT|TORO|1.3 TURBO 270 FLEX VOLCANO AT6|2023/2023|5664167|12_032808
 GWM|HAVAL H6|1.5 HEV PREMIUM E-TRACTION|2025/2025|5654423|13_034644
+HONDA|CIVIC|2.0 16V FLEXONE EXL 4P CVT|2018/2018|5850128|13_020619
 HONDA|FIT|1.5 EXL 16V FLEX 4P AUTOMÁTICO|2021/2021|5814864|1_070837
-HONDA|HR-V|1.8 16V FLEX EXL 4P AUTOMÁTICO|2017/2018|5835190|1_085202
 HONDA|HR-V|1.8 16V FLEX EX 4P AUTOMÁTICO|2019/2019|5743772|9_101140
 HYUNDAI|CRETA|1.6 16V FLEX ATTITUDE AUTOMÁTICO|2018/2019|5781667|12_010532
 HYUNDAI|CRETA|1.0 TGDI FLEX N LINE AUTOMÁTICO|2022/2023|5683600|16_045217
+HYUNDAI|HB20|1.6 PREMIUM 16V FLEX 4P AUTOMÁTICO|2013/2014|5870343|1_011042
+HYUNDAI|HB20|1.0 12V FLEX EVOLUTION MANUAL|2022/2022|5844696|11_094003
 HYUNDAI|HB20S|1.0 12V FLEX LIMITED PLUS MANUAL|2023/2024|5613810|1_092034
 HYUNDAI|IX35|2.0 MPFI GL 16V FLEX 4P AUTOMÁTICO|2021/2022|5613813|15_022805
 JAECOO|7|1.5 TGDI PHEV PRESTIGE DHT|2025/2026|5687541|15_034537
-JEEP|COMPASS|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2023|5831047|1_122020
-JEEP|COMPASS|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2023|5761292|14_013359
+JEEP|COMPASS|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2023|5831047|10_095955
+JEEP|RENEGADE|1.8 16V FLEX LIMITED 4P AUTOMÁTICO|2018/2019|5870415|1_012509
+JEEP|RENEGADE|1.8 16V FLEX SPORT 4P AUTOMÁTICO|2018/2018|5846509|11_114229
+JEEP|RENEGADE|1.8 16V FLEX 4P AUTOMÁTICO|2017/2018|5844680|13_095330
 JEEP|RENEGADE|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2024|5797506|12_022459
 JEEP|RENEGADE|1.8 16V FLEX 4P AUTOMÁTICO|2020/2020|5736530|12_113640
+NISSAN|KICKS|1.6 16V FLEXSTART SENSE XTRONIC|2023/2023|5850431|1_053439
 NISSAN|KICKS|1.6 16V FLEXSTART ADVANCE XTRONIC|2022/2023|5613817|13_042254
-OMODA|5|1.5 TGDI PHEV LUXURY DHT|2026/2027|5766664|1_043118
+NISSAN|VERSA|1.6 16V FLEX ADVANCE XTRONIC|2023/2024|5849880|1_044302
+PEUGEOT|208|1.6 16V FLEX GRIFFE AT6|2022/2023|5849368|13_104020
 PORSCHE|CAYENNE|3.0 V6 E-HYBRID COUPÉ PLATINUM EDITION AWD TIPTRONIC S|2023/2023|5632672|1_023537
-RENAULT|KWID|1.0 12V SCE FLEX INTENSE MANUAL|2024/2025|5724947|12_115823
 TOYOTA|COROLLA|1.8 VVT-I HYBRID FLEX ALTIS CVT|2022/2023|5761460|13_100904
 TOYOTA|COROLLA|1.8 GLI UPPER 16V FLEX 4P AUTOMÁTICO|2018/2019|5693122|11_051859
-TOYOTA|COROLLA|2.0 VVT-IE FLEX XEI DIRECT SHIFT|2023/2023|5613797|9_112345
 TOYOTA|COROLLA CROSS|1.8 VVT-I HYBRID FLEX XRX CVT|2022/2023|5613721|13_025438
+VOLKSWAGEN|JETTA|1.4 250 TSI TOTAL FLEX R-LINE TIPTRONIC|2019/2019|5853277|13_024844
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2024/2024|5716340|14_094305
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2023/2024|5668591|15_092431
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2022/2022|5638791|11_024530
 VOLKSWAGEN|POLO|1.0 170 TSI SENSE AUTOMÁTICO|2024/2025|5723439|10_125048
 VOLKSWAGEN|POLO|1.0 MPI TOTAL FLEX MANUAL|2018/2019|5643068|13_112452
 VOLKSWAGEN|POLO|1.0 170 TSI HIGHLINE AUTOMÁTICO|2025/2026|5613812|10_112153
-VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2023/2024|5811293|15_034529
+VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2022/2023|5850245|15_110024
 VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2019/2020|5759131|9_104435
 VOLKSWAGEN|T-CROSS|1.0 200 TSI TOTAL FLEX SENSE AUTOMÁTICO|2020/2020|5693192|7_034442
 VOLKSWAGEN|UP|1.0 TSI MOVE UP 12V FLEX 4P MANUAL|2016/2017|5680853|12_035422
 VOLKSWAGEN|VIRTUS|1.0 200 TSI COMFORTLINE AUTOMÁTICO|2021/2021|5794824|1_113622
 VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2023/2024|5788734|12_040959
 VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2024/2024|5729406|14_042547
-VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2018/2019|5656374|12_012256
 `,
 
   /* HORÁRIOS por dia da semana (0=domingo ... 6=sábado).
      Exemplo de formato: { 1:["HH:MM","HH:MM"], 6:["HH:MM"] }
      Dias que ficarem de fora aparecem fechados no calendário.
      Vazio = qualquer data futura e horário digitado pelo cliente. */
-  horarios: {},
+  /* Seg–Sáb, de hora em hora, das 09:00 às 20:00. A partir de 18:00 é o Horário Premium (fora do horário comercial). Domingo fechado: confirme com a loja. */
+  horarios: {1:H(),2:H(),3:H(),4:H(),5:H(),6:H()},
+  /* Horários reservados para organização da agenda (não aparecem para o cliente). Ex.: ["12:00"] */
+  reservados: [],
+  /* Reservas por data específica. Formato: { "AAAA-MM-DD": ["15:00"] } */
+  reservadosDatas: {},
+
+  /* Carros com agendamento só a partir de AMANHÃ (não aceitam visita no mesmo dia). Código do anúncio:
+     Jaecoo 7, UP, BMW X4, Arrizo 6, Tiggo 5X Pro, C3, Toro, Haval H6, Honda Fit, Creta N Line, Porsche Cayenne,
+     Corolla GLI 2019, Nivus 23 mil km, Nivus 54 mil km, T-Cross 84 mil km, T-Cross 63 mil km, Virtus 32 mil km, Virtus 36 mil km */
+  antecedencia: ["5687541","5680853","5853776","5853328","5714582","5661924","5664167","5654423","5814864","5683600","5632672","5693122","5668591","5638791","5759131","5693192","5788734","5729406"],
+
+  /* VISITAS AGENDADAS (aviso nos carros). Só coloque números REAIS.
+     Formato: visitas: { "código do anúncio": quantidade }  (o código aparece no WhatsApp: "cód. 5660068")
+     O aviso só aparece se "visitasData" for a data de HOJE, para nunca mostrar número velho.
+     Exemplo: visitasData:"2026-12-03", visitas:{ "5660068":2, "5761460":1 } */
+  visitasData: "",
+  visitas: {},
 
   datasFechadas: []   // feriados, no formato "AAAA-MM-DD"
 };
@@ -358,7 +456,7 @@ function show(id){
   const n=STEP[id];
   $("#progress").hidden = n<0;
   [...$("#progress").children].forEach((li,i)=>{ const nav=li.firstElementChild; if(nav.dataset.go) nav.disabled=i>=n; li.className=i<n?"done":i===n?"now":""; i===n?li.setAttribute("aria-current","step"):li.removeAttribute("aria-current"); });
-  scrollTo(0,0);
+  scrollTo(0,0); syncPick();
   const h=$("#"+id+" h2"); if(h)h.focus({preventScroll:true});
 }
 
@@ -407,17 +505,37 @@ const CARS = CONFIG.veiculos.trim().split("\n").filter(Boolean).map(line=>{
     foto:`https://www.autocerto.com/fotos/8454/${id}/${arquivo}.jpg`,
     link:`https://gilcar.com.br/Veiculo/${slug}/${id}/detalhes` };
 });
-const PAGE = 12; let limit = PAGE, chosenId = "";
+const todayIso = () => iso(new Date());
+const visitCount = id => CONFIG.visitasData===todayIso() ? (+CONFIG.visitas[id]||0) : 0;
+const aviso = n => n===1 ? "Este carro tem 1 visita marcada para hoje. Agende um horário: há risco de venda deste carro!" : n>1 ? `Este carro tem ${n} visitas marcadas para hoje. Agende um horário: há risco de venda deste carro!` : "Este carro pode ser vendido a qualquer momento, agende seu horário!";
+const IGSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9"/></svg>';
+const IG_TEXT={
+  hero:["Acompanhe a Gilcar no Instagram","Carros, novidades e bastidores da loja em @gilcar_1972."],
+  cars:["Quer ver mais fotos e vídeos?","Siga @gilcar_1972 e acompanhe os carros da Gilcar no dia a dia."],
+  grid:["Veja a Gilcar no Instagram","Fotos, vídeos e novidades dos carros. Siga @gilcar_1972."],
+  schedule:["Enquanto você agenda, conheça a Gilcar","Veja como é a loja por dentro: @gilcar_1972."],
+  done:["Enquanto aguarda a confirmação","Conheça a Gilcar no Instagram e chegue sabendo o que esperar: @gilcar_1972."]
+};
+function igBlock(k){
+  const a=el("a","ig-card"); a.href=CONFIG.instagram; a.target="_blank"; a.rel="noopener"; a.innerHTML=IGSVG+"<span><strong></strong><small></small></span><em>Seguir</em>";
+  a.querySelector("strong").textContent=IG_TEXT[k][0]; a.querySelector("small").textContent=IG_TEXT[k][1]; a.setAttribute("aria-label",IG_TEXT[k][0]+" – abrir Instagram @gilcar_1972"); return a;
+}
+document.querySelectorAll("[data-ig]").forEach(b=>b.replaceWith(igBlock(b.dataset.ig)));
+const PAGE = 12; let limit = PAGE, chosenId = "", brand = "";
 function select(name,id=""){
-  state.car=name; chosenId=id;
-  $("#picked").textContent=name?"Você escolheu: "+name:"";
-  $("#pickBar").hidden=!name;
+  state.car=name; chosenId=id; state.carId=id;
+  const v=CARS.find(x=>x.id===id);
+  state.carShort=v?`${v.marca} ${v.modelo} · ${v.ano}`:name; state.carPhoto=v?v.foto:"";
+  $("#pickedName").textContent=state.carShort;
+  const pi=$("#pickImg"); pi.hidden=!state.carPhoto; pi.onerror=()=>{ pi.hidden=true; }; if(state.carPhoto) pi.src=state.carPhoto;
+  syncPick();
   $("#toSchedule").disabled=!name;
   document.querySelectorAll(".car").forEach(c=>{
     const on=c.dataset.id===id; c.classList.toggle("sel",on);
     const b=c.querySelector(".choose"); b.setAttribute("aria-pressed",on); b.textContent=on?"✓ Selecionado":"Quero este";
   });
 }
+function syncPick(){ document.body.classList.toggle("picking", !!state.car && !$("#vehicles").hidden); }
 function card(v){
   const c=el("article","car"); c.dataset.id=v.id;
   const choose=()=>select(`${carName(v)} (cód. ${v.id})`,v.id);
@@ -429,36 +547,50 @@ function card(v){
   img.src=v.foto; ph.append(img); ph.onclick=choose;
   const info=el("div","info");
   info.append(el("strong","",`${v.marca} ${v.modelo}`), el("small","",v.versao), el("span","year",v.ano));
+ 
   const row=el("div","row"), b=el("button","choose","Quero este"), a=el("a","more","Ver detalhes");
   b.type="button"; b.onclick=choose; b.setAttribute("aria-pressed","false");
-  a.href=CONFIG.instagram; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no Instagram da Gilcar");
+  a.href=v.link; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no site da Gilcar");
   row.append(b,a); c.append(ph,info,row); return c;
 }
 function filterCars(){
-  const words=plain($("#search").value).split(/\s+/).filter(Boolean), brand=$("#brandFilter").value;
+  const words=plain($("#search").value).split(/\s+/).filter(Boolean);
   const list=CARS.filter(v=>(!brand||v.marca===brand)&&words.every(w=>plain(carName(v)).includes(w)));
-  $("#cars").replaceChildren(...list.slice(0,limit).map(card));
+  const nodes=list.slice(0,limit).map(card); if(nodes.length>6) nodes.splice(6,0,igBlock("grid"));
+  $("#cars").replaceChildren(...nodes);
   $("#count").textContent=list.length+(list.length===1?" veículo":" veículos");
   $("#noResult").hidden=list.length>0;
   $("#moreCars").hidden=list.length<=limit;
   if(chosenId)select(state.car,chosenId);
 }
+function renderChips(){
+  const box=$("#brands"); box.replaceChildren();
+  const opts=[["","Todas ("+CARS.length+")"],...[...new Set(CARS.map(v=>v.marca))].map(m=>[m,m+" ("+CARS.filter(v=>v.marca===m).length+")"])];
+  opts.forEach(([val,label])=>{
+    const b=el("button","",label); b.type="button"; b.setAttribute("aria-pressed",val===brand);
+    b.onclick=()=>{ brand=val; limit=PAGE; box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); filterCars(); };
+    box.append(b);
+  });
+}
 function renderCars(){
   const empty=!CARS.length;
   $("#catalog").hidden=empty; $("#freeCar").hidden=!empty;
-  new Set(CARS.map(v=>v.marca)).forEach(m=>$("#brandFilter").add(new Option(m,m)));
+  renderChips();
   filterCars();
 }
-$("#search").oninput=$("#brandFilter").onchange=()=>{ limit=PAGE; filterCars(); };
+$("#search").oninput=()=>{ limit=PAGE; filterCars(); };
 $("#moreCars").onclick=()=>{ limit+=PAGE; filterCars(); };
 $("#wanted").oninput=e=>select(e.target.value.trim());
 
 /* ===== ETAPA 2: CALENDÁRIO E HORÁRIOS ===== */
 function slotsFor(d){
   const now=new Date(), current=pad(now.getHours())+":"+pad(now.getMinutes());
-  return (CONFIG.horarios[d.getDay()]||[]).filter(t=>iso(d)!==iso(now)||t>current);
+  const taken=[...CONFIG.reservados,...(CONFIG.reservadosDatas[iso(d)]||[])];
+  return (CONFIG.horarios[d.getDay()]||[]).filter(t=>!taken.includes(t)&&(iso(d)!==iso(now)||t>current));
 }
-const isOpen = d => d>=today() && !CONFIG.datasFechadas.includes(iso(d)) && (!hasHours||slotsFor(d).length>0);
+const needsNextDay = () => CONFIG.antecedencia.includes(state.carId);
+const minDay = () => { const d=today(); if(needsNextDay()) d.setDate(d.getDate()+1); return d; };
+const isOpen = d => d>=minDay() && !CONFIG.datasFechadas.includes(iso(d)) && (!hasHours||slotsFor(d).length>0);
 function renderCalendar(){
   const m=state.month, y=m.getFullYear(), mo=m.getMonth(), grid=$("#days"), t=today();
   $("#month").textContent=m.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
@@ -470,19 +602,22 @@ function renderCalendar(){
     b.type="button"; b.disabled=!isOpen(d); b.dataset.date=iso(d);
     b.setAttribute("aria-label",d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"}));
     b.setAttribute("aria-pressed",!!state.date&&iso(state.date)===iso(d));
-    b.onclick=()=>{ state.date=d; state.time=""; $("#e-date").textContent=""; renderCalendar(); renderSlots(); };
+    b.onclick=()=>{ state.date=d; state.time=""; $("#e-date").textContent=""; renderCalendar(); renderSlots(); renderQuick(); };
     grid.append(b);
   }
 }
+const isPremium = t => !!t && t>="18:00";
 function renderSlots(){
   $("#freeTime").hidden=hasHours; $("#slots").hidden=!hasHours;
   if(!hasHours)return;
   if(!state.date){ $("#slots").textContent="Escolha primeiro a data."; return; }
   $("#slots").replaceChildren(...slotsFor(state.date).map(t=>{
-    const b=el("button","",t); b.type="button"; b.setAttribute("aria-pressed",state.time===t);
-    b.onclick=()=>{ state.time=t; $("#e-time").textContent=""; renderSlots(); };
+    const b=el("button",isPremium(t)?"premium":"",t); b.type="button"; b.setAttribute("aria-pressed",state.time===t);
+    if(isPremium(t)) b.setAttribute("aria-label",t+", Horário Premium");
+    b.onclick=()=>{ state.time=t; $("#e-time").textContent=""; renderSlots(); if(isPremium(t)){ const v=$("#vip"); v.style.animation="none"; void v.offsetWidth; v.style.animation=""; } };
     return b;
   }));
+  $("#vip").hidden=!isPremium(state.time);
 }
 $("#prev").onclick=()=>{ state.month.setMonth(state.month.getMonth()-1); renderCalendar(); };
 $("#next").onclick=()=>{ state.month.setMonth(state.month.getMonth()+1); renderCalendar(); };
@@ -491,6 +626,20 @@ $("#phone").oninput=e=>{
   e.target.value=n.length<3?n:`(${n.slice(0,2)}) `+(n.length<=6?n.slice(2):n.slice(2,n.length-4)+"-"+n.slice(-4));
 };
 
+function renderQuick(){
+  const box=$("#quick"), t=today(), seen=new Set(), list=[];
+  const add=(label,d)=>{ if(isOpen(d)&&!seen.has(iso(d))){ seen.add(iso(d)); list.push([label,d]); } };
+  add("Hoje",t);
+  const tm=new Date(t); tm.setDate(t.getDate()+1); add("Amanhã",tm);
+  const sat=new Date(t); sat.setDate(t.getDate()+((6-t.getDay()+7)%7||7)); add("Sábado",sat);
+  box.hidden=!list.length;
+  box.replaceChildren(...list.map(([label,d])=>{
+    const b=el("button","",`${label} · ${pad(d.getDate())}/${pad(d.getMonth()+1)}`); b.type="button";
+    b.setAttribute("aria-pressed",!!state.date&&iso(state.date)===iso(d));
+    b.onclick=()=>{ state.date=d; state.time=""; state.month=new Date(d.getFullYear(),d.getMonth(),1); $("#e-date").textContent=""; renderCalendar(); renderSlots(); renderQuick(); };
+    return b;
+  }));
+}
 /* ===== ETAPA 3: VALIDAÇÃO E WHATSAPP ===== */
 function validate(){
   const name=$("#name").value.trim(), phone=$("#phone").value;
@@ -520,12 +669,14 @@ Nome: ${$("#name").value.trim()}
 Telefone: ${$("#phone").value}
 Veículo de interesse: ${state.car}
 Data da visita: ${state.date.toLocaleDateString("pt-BR")}
-Horário desejado: ${state.time}
+Horário desejado: ${state.time}${isPremium(state.time)?" (Horário Premium, fora do horário comercial)":""}
 
 Quero confirmar meu agendamento e saber mais sobre o Voucher Misterioso!`);
   window.open(url,"_blank","noopener");
   $("#again").href=url;
   go("done");
+  const r=$("#recap"); r.replaceChildren();
+  [["Veículo",state.carShort],["Data",state.date.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})],["Horário",state.time+(isPremium(state.time)?" · Premium":"")]].forEach(([k,v])=>r.append(el("dt","",k),el("dd","",v)));
   const box=$("#box").cloneNode(true); box.removeAttribute("id"); box.className="box"; box.style.width="100%";
   $("#mini").replaceChildren(box); frame(box,0);
   setTimeout(()=>frame(box,1),600); setTimeout(()=>{ frame(box,2); confetti(box); },1200);
@@ -536,9 +687,13 @@ Quero confirmar meu agendamento e saber mais sobre o Voucher Misterioso!`);
 const MAPS_URL = "https://share.google/JYrSk8xrVx6VKNxb1";
 const WAZE_URL = "https://waze.com/ul?q="+encodeURIComponent("Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo")+"&navigate=yes";
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+const CHAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
 const NAV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg>';
 function routeLink(cls,icon,label,href){ const a=el("a","rbtn "+cls); a.innerHTML=icon+"<span></span>"; a.lastChild.textContent=label; a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
-document.querySelectorAll("[data-routes]").forEach(box=>box.append(routeLink("maps",PIN,"Abrir no Google Maps",MAPS_URL),routeLink("waze",NAV,"Abrir no Waze",WAZE_URL)));
+document.querySelectorAll("[data-routes]").forEach(box=>{
+  box.append(routeLink("waze",NAV,"Abrir no Waze",WAZE_URL),routeLink("maps",PIN,"Abrir no Google Maps",MAPS_URL));
+  if(box.hasAttribute("data-contact")) box.append(routeLink("ig",IGSVG,"Instagram @gilcar_1972",CONFIG.instagram)); if(box.hasAttribute("data-contact")) box.prepend(routeLink("zap",CHAT,"Chamar no WhatsApp",wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.")));
+});
 document.querySelectorAll("[data-routes-inline]").forEach(s=>{ [["Google Maps",MAPS_URL],["Waze",WAZE_URL]].forEach(([t,u])=>{ const a=el("a","",t); a.href=u; a.target="_blank"; a.rel="noopener"; s.append(a); }); });
 $("#loadMap").onclick=()=>{
   const f=document.createElement("iframe");
@@ -560,11 +715,29 @@ $("#start").onclick=()=>go("vehicles");
 $("#replay").onclick=openGift;
 $("#help").onclick=()=>{ $("#wanted").value=""; select("Ainda não sei, quero ajuda para escolher"); };
 $("#toSchedule").onclick=()=>{
-  $("#summary").textContent="Veículo de interesse: "+state.car;
+  if(state.date&&!isOpen(state.date)){ state.date=null; state.time=""; }
+  const s=$("#summary"); s.replaceChildren();
+  const top=el("span","sumtop");
+  if(state.carPhoto){ const im=new Image(); im.alt=""; im.referrerPolicy="no-referrer"; im.onerror=()=>im.remove(); im.src=state.carPhoto; top.append(im); }
+  const tx=el("span","sumtxt"); tx.append(el("small","","Veículo escolhido"),el("strong","",state.carShort)); top.append(tx); s.append(top);
+  if(needsNextDay()){ const q=el("span","hot big"); q.append(el("i")); q.append("Este veículo exige agendamento com 24h de antecedência: a primeira data disponível é amanhã."); s.append(q); }
+  if(state.carId){ const p=el("span","hot big"); p.append(el("i")); p.append(aviso(visitCount(state.carId))); s.append(p); }
   if(!state.month){ state.month=today(); state.month.setDate(1); }
-  renderCalendar(); renderSlots(); go("schedule");
+  renderCalendar(); renderSlots(); renderQuick(); go("schedule");
 };
 $("#back").onclick=()=>go("vehicles");
+$("#giftImg").src=$("#box").children[0].src;
+$("#ics").onclick=()=>{
+  const [hh,mm]=state.time.split(":").map(Number), d=state.date;
+  const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+  const start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm), end=new Date(start.getTime()+3600000);
+  const esc=s=>String(s).replace(/[\\,;]/g,"\\$&");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Gilcar//Visita//PT","BEGIN:VEVENT",`UID:${Date.now()}@gilcar`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(start)}`,`DTEND:${f(end)}`,
+    "SUMMARY:Visita à Gilcar",`DESCRIPTION:${esc("Veículo de interesse: "+state.carShort+". Retire seu Voucher Misterioso na loja. A equipe confirma o horário pelo WhatsApp.")}`,
+    `LOCATION:${esc("Av. Senador Vergueiro, 4647 - Rudge Ramos, São Bernardo do Campo - SP")}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=el("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"})); a.download="visita-gilcar.ics";
+  document.body.append(a); a.click(); a.remove();
+};
 $("#edit").onclick=()=>go("schedule");
 $("#float").href=wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.");
 renderCars(); go("hero"); openGift();
