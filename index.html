@@ -285,7 +285,7 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
   <form class="narrow" id="form" novalidate>
     <div class="giftnote"><img id="giftImg" alt="" width="44" height="72"><p><strong>Seu prêmio está esperando</strong>Compareça na data marcada e retire o seu Voucher Misterioso na loja.</p></div>
     <p class="picked" id="summary"></p>
-    <label class="field"><span>Nome completo</span><input id="name" autocomplete="name" maxlength="80"><small class="err" id="e-name"></small></label>
+    <label class="field"><span>Seu nome</span><input id="name" autocomplete="given-name" maxlength="60" placeholder="Como podemos te chamar?"><small class="err" id="e-name"></small></label>
     <label class="field"><span>Telefone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 90000-0000"><small class="err" id="e-phone"></small></label>
     <fieldset><legend>Data da visita</legend><div class="quick" id="quick" aria-label="Atalhos de data"></div><div class="cal"><div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior">‹</button><span id="month" aria-live="polite"></span><button type="button" id="next" aria-label="Próximo mês">›</button></div><div class="cal-grid" id="days"></div></div><small class="err" id="e-date"></small></fieldset>
     <fieldset><legend>Horário de preferência</legend><div class="slots" id="slots"></div><div class="vip" id="vip" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7 5.5 22l1.7-7.3L1.6 9.8 9 9.1z"/></svg><p><strong>Horário Premium</strong>Fora do horário comercial. Neste horário nossa equipe estará te aguardando exclusivamente.</p></div><label class="field" id="freeTime"><input id="time" type="time" aria-label="Horário de preferência"><small class="hint">A equipe confirma o horário pelo WhatsApp.</small></label><small class="err" id="e-time"></small></fieldset>
@@ -646,7 +646,7 @@ function validate(){
   if(!hasHours)state.time=$("#time").value;
   const now=new Date(), pastTime=state.date&&iso(state.date)===iso(now)&&state.time&&state.time<=pad(now.getHours())+":"+pad(now.getMinutes());
   const errors={
-    name: name.split(/\s+/).length<2?"Digite seu nome e sobrenome.":"",
+    name: name.length<2?"Digite seu nome.":"",
     phone: phone.replace(/\D/g,"").length<10?"Digite o telefone com DDD.":"",
     date: !state.date||!isOpen(state.date)?"Escolha uma data no calendário.":"",
     time: !state.time?"Escolha um horário.":pastTime?"Esse horário já passou. Escolha outro.":""
