@@ -443,7 +443,8 @@ function send(table,body){
   const p=CONFIG.painel; if(!p||!p.url) return;
   try{ fetch(`${p.url}/rest/v1/${table}`,{method:"POST",keepalive:true,headers:{apikey:p.chave,Authorization:"Bearer "+p.chave,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)}).catch(()=>{}); }catch(e){}
 }
-const track=(event,car_id,meta)=>send("gilcar_events",{session_id:SID,event,car_id:car_id||null,meta:meta||null});
+const VID=(()=>{ try{ let v=localStorage.getItem("gilcar-vid"); if(!v){ v=SID; localStorage.setItem("gilcar-vid",v); } return String(v).slice(0,64); }catch(e){ return SID; } })();
+const track=(event,car_id,meta)=>send("gilcar_events",{session_id:SID,visitor_id:VID,event,car_id:car_id||null,meta:meta||null});
 document.addEventListener("click",e=>{
   const a=e.target.closest("a"); if(!a) return; const h=a.href||"";
   if(a.classList.contains("more")) track("details_click",a.closest(".car")?.dataset.id);
@@ -683,7 +684,7 @@ function validate(){
 $("#form").onsubmit=e=>{
   e.preventDefault();
   if(!validate())return;
-  const lead={session_id:SID,nome:$("#name").value.trim().slice(0,60),telefone:$("#phone").value,carro:(state.car||"").slice(0,200),car_id:state.carId||null,data_visita:iso(state.date),horario:state.time,premium:isPremium(state.time)};
+  const lead={session_id:SID,visitor_id:VID,nome:$("#name").value.trim().slice(0,60),telefone:$("#phone").value,carro:(state.car||"").slice(0,200),car_id:state.carId||null,data_visita:iso(state.date),horario:state.time,premium:isPremium(state.time)};
   const key=JSON.stringify(lead); if(key!==state.lastLead){ state.lastLead=key; send("gilcar_leads",lead); track("submit_confirm",state.carId); }
   const url=wa(`Olá, Gilcar! Quero agendar minha visita premiada!
 
