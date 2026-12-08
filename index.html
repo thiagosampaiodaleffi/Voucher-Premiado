@@ -224,6 +224,43 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
 #hero>.ig-card{grid-column:1/-1;width:100%}
 .rbtn.ig{background:linear-gradient(135deg,#833ab4,#e1306c 55%,#fcb045);border-color:transparent}.rbtn.ig svg{fill:none;stroke:#fff;stroke-width:1.8}
 @media(max-width:560px){.ig-card em{display:none}}
+
+/* ===== V2: identidade, vitrine, passe, conversão ===== */
+#hero h1 em{background:linear-gradient(90deg,#ff3b45,#ff9a5c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 22px rgba(227,6,19,.5))}
+.stage{touch-action:pan-y}.stage:before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:conic-gradient(transparent,rgba(227,6,19,.45),transparent 40%,rgba(255,201,74,.3),transparent 80%);filter:blur(28px);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reel{grid-column:1/-1;overflow:hidden;margin-top:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rt{display:flex;gap:12px;width:max-content;animation:marq 55s linear infinite}.reel:hover .rt{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.rc{flex:none;width:176px;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;background:#15151a;cursor:pointer}
+.rc img{width:100%;aspect-ratio:4/3;object-fit:cover}.rc span{display:block;padding:8px 10px;font:600 13px var(--body);text-align:left}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tg{padding:2px 10px;border-radius:20px;background:rgba(227,6,19,.16);border:1px solid rgba(255,60,70,.35);font-size:12px;font-weight:600}
+.spot{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:0;margin:6px 0 18px;border:1px solid rgba(255,60,70,.4);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(227,6,19,.2),#0d0d11 60%)}
+.sp-img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.sp-txt{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:4px}.sp-txt small{color:var(--mut);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.sp-txt h3{font:italic 900 clamp(32px,5vw,46px)/1 var(--display);text-transform:uppercase}.sp-txt p{color:var(--mut);font-size:14px}
+.sp-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sp-btn .btn{min-height:50px;font-size:20px;padding:6px 18px}
+.sp-nav{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;font-size:10px;color:var(--mut)}
+.sp-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#000a;cursor:pointer;font-size:20px}
+@media(max-width:700px){.spot{grid-template-columns:1fr}.sp-img{min-height:0;aspect-ratio:16/10}.sp-nav{bottom:auto;top:10px}}
+.car{position:relative}.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#000b;color:#ff5b62;font-size:22px;cursor:pointer}
+.car .tags{margin-top:6px}.car .ph{cursor:zoom-in}.rh{font:italic 900 28px var(--display);text-transform:uppercase;margin:24px 0 10px}
+#qv{margin:auto;border:1px solid rgba(255,60,70,.5);border-radius:16px;background:#0e0e12;color:#fff;width:min(560px,94vw);padding:0;overflow:hidden}
+#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}#qv>img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#1b1b1f}
+#qv .qb{padding:16px 18px 20px}#qv h3{font:italic 900 34px/1 var(--display);text-transform:uppercase}#qv small{color:var(--mut)}#qv p{color:var(--mut);font-size:14px}
+#qv .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:26px;cursor:pointer;z-index:2}
+.pass{display:grid;grid-template-columns:120px 1fr auto;align-items:stretch;border:1px solid rgba(255,60,70,.6);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(227,6,19,.28),#101015 65%);box-shadow:0 10px 34px rgba(227,6,19,.25);text-align:left}
+.pass>img{width:100%;height:100%;object-fit:cover}.pass .pt{padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pass .pt small{color:#ff8a8f;letter-spacing:.22em;text-transform:uppercase;font-size:11px}.pass .pt strong{font:italic 900 28px/1 var(--display);text-transform:uppercase}.pass .pt em{font-style:normal;color:var(--mut);font-size:12px;line-height:1.3}
+.pass .pf{padding:12px 14px;border-left:2px dashed rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:center;text-align:center}.pass .pf small{font-size:10px;color:var(--mut)}.pass .pf b{font:italic 900 20px var(--display);color:var(--gold)}
+.pass.free{display:block;padding:14px}.pass.free small{display:block;color:var(--mut)}
+@media(max-width:560px){.pass{grid-template-columns:84px 1fr}.pass .pf{display:none}}
+.picked{padding:0;border:0;background:none}
+.count{font:italic 900 clamp(26px,5vw,36px) var(--display);text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.todo{max-width:460px;margin:0 auto 20px;padding:14px 18px;text-align:left;list-style:none;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(20,20,26,.85)}
+.todo li{padding:4px 0 4px 26px;position:relative;font-size:15px}.todo li:before{content:"✓";position:absolute;left:0;color:#3ddc84;font-weight:700}.todo .todoh{padding-left:0;font-weight:700;color:var(--gold)}.todo .todoh:before{content:""}
+.nudge{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 48px 14px 16px;border:1px solid var(--gold);border-radius:14px;background:#111115f2;box-shadow:0 10px 40px #000;animation:in .4s both}
+.nudge p{flex:1 1 220px;font-size:15px}.nudge .btn{min-height:46px;font-size:19px;padding:4px 18px}.nudge button:not(.btn){position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;font-size:24px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -243,10 +280,12 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
   <p class="hint">Escolha seu próximo carro, agende uma visita à Gilcar e ganhe um Voucher Misterioso: o seu prêmio especial!</p>
   <div class="cta-area">
     <button class="btn" id="start">Quero garantir meu voucher!</button>
+    <button class="btn alt" id="resume" hidden></button>
     <p class="micro">Leva menos de 1 minuto · sem compromisso</p>
     <button class="link" id="replay">Rever abertura</button>
   </div>
   </div>
+  <div class="reel" id="reel"></div>
   <ol class="how" aria-label="Como funciona">
     <li><b>01</b><span>Escolha o carro</span></li>
     <li><b>02</b><span>Agende a visita</span></li>
@@ -254,8 +293,8 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
   </ol>
   <ul class="trust" aria-label="Sobre a Gilcar">
     <li><b>Desde 1972</b>mais de 50 anos de tradição</li>
-    <li><b>Rudge Ramos</b>São Bernardo do Campo</li>
-    <li><b>Sem compromisso</b>visitar não custa nada</li>
+    <li><b id="nCars">—</b>carros no estoque</li>
+    <li><b>Seg a Sáb</b>das 9h às 20h</li>
   </ul>
   <div class="ig" data-ig="hero"></div>
 </section>
@@ -267,10 +306,13 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="filters">
       <label class="field"><span>Pesquisar por modelo</span><input id="search" type="search" placeholder="Ex.: Onix, Corolla, T-Cross"></label>
     </div>
+    <div class="spot" id="spot"></div>
+    <div class="chips" id="cats" role="group" aria-label="Filtrar por tipo"></div>
     <div class="chips" id="brands" role="group" aria-label="Filtrar por marca"></div>
     <p class="hint" id="count" role="status"></p>
     <div class="cars" id="cars"></div>
     <p class="hint" id="noResult" hidden>Nenhum veículo encontrado.</p>
+    <div id="recs" hidden><h3 class="rh">Combina com o que você viu</h3><div class="cars" id="recList"></div></div>
     <div class="actions"><button class="link" type="button" id="moreCars">Mostrar mais veículos</button></div>
   </div>
   <label class="field narrow" id="freeCar" hidden><span>Qual carro você procura?</span><input id="wanted" maxlength="80" autocomplete="off" placeholder="Marca e modelo"></label>
@@ -286,8 +328,7 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="giftnote"><img id="giftImg" alt="" width="44" height="72"><p><strong>Seu prêmio está esperando</strong>Compareça na data marcada e retire o seu Voucher Misterioso na loja.</p></div>
     <p class="picked" id="summary"></p>
     <label class="field"><span>Seu nome</span><input id="name" autocomplete="given-name" maxlength="60" placeholder="Como podemos te chamar?"><small class="err" id="e-name"></small></label>
-    <p class="micro lgpd">Seu nome e telefone são usados só para confirmar e organizar a sua visita na Gilcar.</p>
-    <label class="field"><span>Telefone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 90000-0000"><small class="err" id="e-phone"></small></label>
+    <p class="micro lgpd">Usamos seu nome só para organizar a sua visita. A confirmação é feita pelo WhatsApp.</p><input id="phone" type="hidden"><fieldset><legend>Pretende financiar?</legend><div class="quick" id="fin"></div><small class="err" id="e-fin"></small></fieldset><fieldset><legend>Tem veículo para dar na troca?</legend><div class="quick" id="troca"></div><label class="field" id="trocaBox" hidden><span>Qual veículo?</span><input id="trocaMod" maxlength="60" placeholder="Marca, modelo e ano"></label><small class="err" id="e-troca"></small></fieldset>
     <fieldset><legend>Data da visita</legend><div class="quick" id="quick" aria-label="Atalhos de data"></div><div class="cal"><div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior">‹</button><span id="month" aria-live="polite"></span><button type="button" id="next" aria-label="Próximo mês">›</button></div><div class="cal-grid" id="days"></div></div><small class="err" id="e-date"></small></fieldset>
     <fieldset><legend>Horário de preferência</legend><div class="slots" id="slots"></div><div class="vip" id="vip" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7 5.5 22l1.7-7.3L1.6 9.8 9 9.1z"/></svg><p><strong>Horário Premium</strong>Fora do horário comercial. Neste horário nossa equipe estará te aguardando exclusivamente.</p></div><label class="field" id="freeTime"><input id="time" type="time" aria-label="Horário de preferência"><small class="hint">A equipe confirma o horário pelo WhatsApp.</small></label><small class="err" id="e-time"></small></fieldset>
     <div class="actions"><button class="btn" type="submit">Confirmar meu agendamento</button><p class="micro">Você será levado ao WhatsApp da Gilcar. É só tocar em enviar.</p><button class="link" type="button" id="back">Trocar de veículo</button></div>
@@ -298,7 +339,7 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="screen" id="done" hidden>
   <h2 tabindex="-1">Está quase lá!</h2>
   <div class="mini" id="mini"></div>
-  <dl class="recap" id="recap"></dl>
+  <div id="ticket"></div><ul class="todo" id="todo"></ul>
   <p class="hint">Seu agendamento está preparado! <strong>Toque em enviar no WhatsApp</strong> para nossa equipe confirmar sua visita.</p>
   <p class="hint">E tem mais: comparecendo à Gilcar na data combinada, você recebe o seu prêmio: o Voucher Misterioso!</p>
   <p class="closing">Na Gilcar, até sua visita pode virar um presente!</p>
@@ -332,6 +373,8 @@ body.picking .float{bottom:calc(96px + env(safe-area-inset-bottom))}
   <button class="btn" id="toSchedule" disabled>Agendar visita</button>
 </div>
 <a class="float" id="float" target="_blank" rel="noopener" aria-label="Falar com a Gilcar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>WhatsApp</span></a>
+<dialog id="qv"></dialog>
+<div class="nudge" id="nudge" hidden><p><strong>Falta pouco para garantir seu voucher.</strong> Prefere resolver pelo WhatsApp com um consultor?</p><a class="btn" id="nudgeGo" target="_blank" rel="noopener">Chamar agora</a><button type="button" id="nudgeX" aria-label="Fechar">×</button></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -507,7 +550,7 @@ const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function openGift(){
   timers.forEach(clearTimeout); timers=[];
   const box=$("#box"), v=$("#voucher"), f=$("#flash");
-  box.classList.remove("shake"); v.classList.remove("out"); f.classList.remove("go"); frame(box,0);
+  box.classList.remove("shake"); v.classList.remove("out"); v.style.cssText=""; f.classList.remove("go"); frame(box,0);
   if(reduce){ frame(box,2); return; }
   void box.offsetWidth;
   later(500,()=>box.classList.add("shake"));
@@ -550,7 +593,7 @@ function select(name,id=""){
   $("#pickedName").textContent=state.carShort;
   const pi=$("#pickImg"); pi.hidden=!state.carPhoto; pi.onerror=()=>{ pi.hidden=true; }; if(state.carPhoto) pi.src=state.carPhoto;
   syncPick();
-  $("#toSchedule").disabled=!name;
+  $("#toSchedule").disabled=!name; if(id){ try{localStorage.setItem("gilcar-last",id)}catch(e){} }
   document.querySelectorAll(".car").forEach(c=>{
     const on=c.dataset.id===id; c.classList.toggle("sel",on);
     const b=c.querySelector(".choose"); b.setAttribute("aria-pressed",on); b.textContent=on?"✓ Selecionado":"Quero este";
@@ -565,18 +608,18 @@ function card(v){
   ph.classList.add("load");
   img.onload=()=>ph.classList.remove("load");
   img.onerror=()=>{ ph.classList.remove("load"); ph.replaceChildren("Foto indisponível no momento"); };
-  img.src=v.foto; ph.append(img); ph.onclick=choose;
+  img.src=v.foto; ph.append(img); ph.onclick=()=>openQV(v); ph.title="Ver rápido";
   const info=el("div","info");
-  info.append(el("strong","",`${v.marca} ${v.modelo}`), el("small","",v.versao), el("span","year",v.ano));
+  info.append(el("strong","",`${v.marca} ${v.modelo}`), el("small","",v.versao), el("span","year",v.ano), tagRow(v));
  
   const row=el("div","row"), b=el("button","choose","Quero este"), a=el("a","more","Ver detalhes");
   b.type="button"; b.onclick=choose; b.setAttribute("aria-pressed","false");
   a.href=v.link; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no site da Gilcar");
-  row.append(b,a); c.append(ph,info,row); return c;
+  const f=el("button","fav",FAV.has(v.id)?"♥":"♡"); f.type="button"; f.setAttribute("aria-label","Favoritar "+carName(v)); f.onclick=()=>{ FAV.has(v.id)?FAV.delete(v.id):FAV.add(v.id); seen.add(v.id); lastSeen=v; f.textContent=FAV.has(v.id)?"♥":"♡"; track("fav",v.id); renderRecs(); }; row.append(b,a); c.append(ph,info,row,f); return c;
 }
 function filterCars(){
   const words=plain($("#search").value).split(/\s+/).filter(Boolean);
-  const list=CARS.filter(v=>(!brand||v.marca===brand)&&words.every(w=>plain(carName(v)).includes(w)));
+  const list=CARS.filter(v=>(!brand||v.marca===brand)&&(!catSel||[v.cat,v.cambio,v.comb].includes(catSel))&&words.every(w=>plain(carName(v)).includes(w)));
   const nodes=list.slice(0,limit).map(card); if(nodes.length>6) nodes.splice(6,0,igBlock("grid"));
   $("#cars").replaceChildren(...nodes);
   $("#count").textContent=list.length+(list.length===1?" veículo":" veículos");
@@ -668,7 +711,7 @@ function validate(){
   const now=new Date(), pastTime=state.date&&iso(state.date)===iso(now)&&state.time&&state.time<=pad(now.getHours())+":"+pad(now.getMinutes());
   const errors={
     name: name.length<2?"Digite seu nome.":"",
-    phone: phone.replace(/\D/g,"").length<10?"Digite o telefone com DDD.":"",
+    fin: state.fin?"":"Escolha uma opção.", troca: !state.troca?"Escolha uma opção.":(state.troca==="Sim"&&$("#trocaMod").value.trim().length<2?"Informe o veículo da troca.":""),
     date: !state.date||!isOpen(state.date)?"Escolha uma data no calendário.":"",
     time: !state.time?"Escolha um horário.":pastTime?"Esse horário já passou. Escolha outro.":""
   };
@@ -683,13 +726,15 @@ function validate(){
 }
 $("#form").onsubmit=e=>{
   e.preventDefault();
-  if(!validate())return;
+  if(!validate())return; state.code=state.code||"GIL-"+Math.random().toString(36).slice(2,6).toUpperCase();
   const lead={session_id:SID,visitor_id:VID,nome:$("#name").value.trim().slice(0,60),telefone:$("#phone").value,carro:(state.car||"").slice(0,200),car_id:state.carId||null,data_visita:iso(state.date),horario:state.time,premium:isPremium(state.time)};
-  const key=JSON.stringify(lead); if(key!==state.lastLead){ state.lastLead=key; send("gilcar_leads",lead); track("submit_confirm",state.carId); }
+  const key=JSON.stringify(lead); if(key!==state.lastLead){ state.lastLead=key; send("gilcar_leads",lead); track("submit_confirm",state.carId,{fin:state.fin,troca:state.troca,score:leadScore(),code:state.code}); }
   const url=wa(`Olá, Gilcar! Quero agendar minha visita premiada!
 
 Nome: ${$("#name").value.trim()}
-Telefone: ${$("#phone").value}
+Financiamento: ${state.fin}
+Veículo na troca: ${state.troca==="Sim"?$("#trocaMod").value.trim():"Não"}
+Código do agendamento: ${state.code}
 Veículo de interesse: ${state.car}
 Data da visita: ${state.date.toLocaleDateString("pt-BR")}
 Horário desejado: ${state.time}${isPremium(state.time)?" (Horário Premium, fora do horário comercial)":""}
@@ -698,8 +743,7 @@ Quero confirmar meu agendamento e saber mais sobre o Voucher Misterioso!`);
   window.open(url,"_blank","noopener");
   $("#again").href=url;
   go("done");
-  const r=$("#recap"); r.replaceChildren();
-  [["Veículo",state.carShort],["Data",state.date.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})],["Horário",state.time+(isPremium(state.time)?" · Premium":"")]].forEach(([k,v])=>r.append(el("dt","",k),el("dd","",v)));
+  renderTicket();
   const box=$("#box").cloneNode(true); box.removeAttribute("id"); box.className="box"; box.style.width="100%";
   $("#mini").replaceChildren(box); frame(box,0);
   setTimeout(()=>frame(box,1),600); setTimeout(()=>{ frame(box,2); confetti(box); },1200);
@@ -741,9 +785,7 @@ $("#toSchedule").onclick=()=>{
   track("schedule_open",state.carId);
   if(state.date&&!isOpen(state.date)){ state.date=null; state.time=""; }
   const s=$("#summary"); s.replaceChildren();
-  const top=el("span","sumtop");
-  if(state.carPhoto){ const im=new Image(); im.alt=""; im.referrerPolicy="no-referrer"; im.onerror=()=>im.remove(); im.src=state.carPhoto; top.append(im); }
-  const tx=el("span","sumtxt"); tx.append(el("small","","Veículo escolhido"),el("strong","",state.carShort)); top.append(tx); s.append(top);
+  s.append(passEl());
   if(needsNextDay()){ const q=el("span","hot big"); q.append(el("i")); q.append("Este veículo exige agendamento com 24h de antecedência: a primeira data disponível é amanhã."); s.append(q); }
   if(state.carId){ const p=el("span","hot big"); p.append(el("i")); p.append(aviso(visitCount(state.carId))); s.append(p); }
   if(!state.month){ state.month=today(); state.month.setDate(1); }
@@ -765,6 +807,77 @@ $("#ics").onclick=()=>{
 };
 $("#edit").onclick=()=>go("schedule");
 $("#float").href=wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.");
+
+/* ===== V2: VITRINE, PASSE E INTELIGÊNCIA DE CONVERSÃO ===== */
+const SUVS=["X1","X4","TIGGO 5X PRO","TIGGO 8","EQUINOX","TRACKER","HR-V","CRETA","IX35","7","HAVAL H6","COMPASS","RENEGADE","KICKS","COROLLA CROSS","NIVUS","T-CROSS","CAYENNE","FASTBACK"], SEDS=["ARRIZO 6","VERSA","CIVIC","COROLLA","HB20S","JETTA","VIRTUS"], PICS=["STRADA","TORO"];
+CARS.forEach(v=>{ v.cat=SUVS.includes(v.modelo)?"SUV":SEDS.includes(v.modelo)?"Sedã":PICS.includes(v.modelo)?"Picape":"Hatch"; v.cambio=/MANUAL/.test(v.versao)?"Manual":"Automático"; v.comb=/PHEV|HEV|HYBRID/.test(v.versao)?"Híbrido":/FLEX/.test(v.versao)?"Flex":"Gasolina"; v.motor=(v.versao.match(/^\d\.\d/)||[""])[0]+(/TURBO|TSI|TGDI|T270/.test(v.versao)?" Turbo":""); });
+const FAV=new Set(), seen=new Set(); let catSel="", lastSeen=null, spIdx=0;
+/* NOVOS: códigos dos anúncios que acabaram de entrar no estoque (ex.: ["5870415"]). Vazio = os 3 anúncios de código mais alto. */
+const NOVOS=[];
+const SP=(()=>{ const l=NOVOS.map(i=>CARS.find(v=>v.id===i)).filter(Boolean); return l.length?l:[...CARS].sort((a,b)=>b.id-a.id).slice(0,3); })();
+const tags=v=>[v.cat,v.cambio,v.comb,v.motor].filter(Boolean).map(t=>el("span","tg",t));
+function tagRow(v){ const g=el("div","tags"); g.append(...tags(v)); return g; }
+const pick=v=>{ select(`${carName(v)} (cód. ${v.id})`,v.id); track("car_select",v.id); lastSeen=v; seen.add(v.id); };
+$("#nCars").textContent=CARS.length;
+function typeChips(){ const box=$("#cats"); ["Todos","SUV","Sedã","Hatch","Picape","Automático","Híbrido"].forEach(t=>{ const b=el("button","",t); b.type="button"; b.setAttribute("aria-pressed",t==="Todos"); b.onclick=()=>{ catSel=t==="Todos"?"":t; limit=PAGE; box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); filterCars(); track("filter",null,{tipo:t}); }; box.append(b); }); }
+function spot(i){
+  spIdx=(i+SP.length)%SP.length; const v=SP[spIdx], b=$("#spot");
+  b.innerHTML='<img class="sp-img" alt="" referrerpolicy="no-referrer"><div class="sp-txt"><span class="tag"><i></i>Acabou de chegar</span><small></small><h3></h3><p></p><div class="tags"></div><div class="sp-btn"><button class="btn" type="button">Quero este</button><button class="btn alt" type="button">Ver rápido</button></div></div><div class="sp-nav"><button type="button" aria-label="Anterior">‹</button><span></span><button type="button" aria-label="Próximo">›</button></div>';
+  const q=x=>b.querySelector(x); q(".sp-img").src=v.foto; q(".sp-txt small").textContent=v.marca; q("h3").textContent=v.modelo+" · "+v.ano; q("p").textContent=v.versao; q(".tags").replaceChildren(...tags(v));
+  const [c,m]=b.querySelectorAll(".sp-btn button"); c.onclick=()=>pick(v); m.onclick=()=>openQV(v);
+  const nv=b.querySelectorAll(".sp-nav button"); nv[0].onclick=()=>spot(spIdx-1); nv[1].onclick=()=>spot(spIdx+1); q(".sp-nav span").textContent=SP.map((_,k)=>k===spIdx?"●":"○").join(" ");
+}
+setInterval(()=>{ if(!reduce&&!$("#vehicles").hidden&&!$("#spot").matches(":hover")&&!$("#qv").open) spot(spIdx+1); },6500);
+function openQV(v){
+  seen.add(v.id); lastSeen=v; track("quickview",v.id); const d=$("#qv");
+  d.innerHTML='<button class="x" type="button" aria-label="Fechar">×</button><img alt="" referrerpolicy="no-referrer"><div class="qb"><small></small><h3></h3><p></p><div class="tags"></div><div class="sp-btn"><button class="btn" type="button">Quero este carro</button><a class="btn alt" target="_blank" rel="noopener">Ver no site</a></div></div>';
+  d.querySelector("img").src=v.foto; d.querySelector("small").textContent=v.marca; d.querySelector("h3").textContent=v.modelo+" · "+v.ano; d.querySelector("p").textContent=v.versao+" · cód. "+v.id; d.querySelector(".tags").replaceChildren(...tags(v)); d.querySelector("a").href=v.link;
+  d.querySelector(".x").onclick=()=>d.close(); d.querySelector(".btn").onclick=()=>{ pick(v); d.close(); };
+  d.onclick=e=>{ if(e.target===d) d.close(); }; d.onclose=renderRecs; d.showModal();
+}
+function renderRecs(){
+  const box=$("#recs"); if(!lastSeen){ box.hidden=true; return; }
+  const l=CARS.filter(x=>!seen.has(x.id)&&(x.cat===lastSeen.cat||x.marca===lastSeen.marca)).slice(0,3);
+  box.hidden=!l.length; $("#recList").replaceChildren(...l.map(card)); if(chosenId) select(state.car,chosenId);
+}
+function passEl(){
+  const v=CARS.find(x=>x.id===state.carId), d=el("span","pass");
+  if(!v){ d.classList.add("free"); d.append(el("small","","Veículo escolhido"),el("strong","",state.carShort||state.car)); return d; }
+  const im=new Image(); im.alt=""; im.referrerPolicy="no-referrer"; im.onerror=()=>im.remove(); im.src=v.foto;
+  const t=el("span","pt"); t.append(el("small","",v.marca),el("strong","",v.modelo),el("em","",v.versao)); const g=el("span","tags"); g.append(...tags(v)); t.append(g);
+  const f=el("span","pf"); f.append(el("small","","ANO"),el("b","",v.ano),el("small","","CÓD."),el("b","",v.id));
+  d.append(im,t,f); return d;
+}
+function choices(id,opts,key){
+  const box=$("#"+id); opts.forEach(o=>{ const b=el("button","",o); b.type="button"; b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{ state[key]=o; box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#e-"+id).textContent=""; if(key==="troca") $("#trocaBox").hidden=o!=="Sim"; track(key+"_choice",state.carId,{v:o}); };
+    box.append(b); });
+}
+choices("fin",["Sim","À vista","Ainda não sei"],"fin"); choices("troca",["Sim","Não"],"troca");
+function leadScore(){ let n=10; if(state.carId)n+=20; if(state.fin==="Sim")n+=25; else if(state.fin==="Ainda não sei")n+=10; if(state.troca==="Sim")n+=20; if(state.date&&(state.date-today())/864e5<=1)n+=15; if(seen.size>2)n+=10; return Math.min(100,n); }
+function renderTicket(){
+  const days=Math.round((state.date-today())/864e5);
+  const dl=el("dl","recap"); [["Data",state.date.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})],["Horário",state.time+(isPremium(state.time)?" · Premium":"")],["Financiamento",state.fin],["Troca",state.troca==="Sim"?$("#trocaMod").value.trim():"Não"],["Código",state.code]].forEach(([k,v])=>dl.append(el("dt","",k),el("dd","",v)));
+  $("#ticket").replaceChildren(el("p","count",days<=0?"A visita é hoje!":days===1?"A visita é amanhã!":`Faltam ${days} dias para a sua visita`),passEl(),dl);
+  const it=["Documento com foto"]; if(state.fin==="Sim")it.push("Comprovante de renda e de residência"); if(state.troca==="Sim")it.push("Documento do veículo da troca"); it.push("Informe o código "+state.code+" na recepção");
+  $("#todo").replaceChildren(el("li","todoh","Leve com você"),...it.map(x=>el("li","",x)));
+}
+const _rq=renderQuick;
+renderQuick=function(){ _rq(); const b=el("button","","⚡ Próximo horário livre"); b.type="button";
+  b.onclick=()=>{ for(let i=0;i<45;i++){ const d=new Date(minDay()); d.setDate(d.getDate()+i); if(isOpen(d)){ state.date=d; state.time=slotsFor(d)[0]; state.month=new Date(d.getFullYear(),d.getMonth(),1); renderCalendar(); renderSlots(); renderQuick(); track("next_free_click",state.carId); break; } } };
+  $("#quick").hidden=false; $("#quick").append(b); };
+let nudged=false, idle;
+function nudge(why){ if(nudged||$("#schedule").hidden||!state.car) return; nudged=true; track("abandon_nudge",state.carId,{why}); $("#nudgeGo").href=wa(`Olá, Gilcar! Quero agendar uma visita para o ${state.car}. Pode me ajudar?`); $("#nudge").hidden=false; }
+const arm=()=>{ clearTimeout(idle); idle=setTimeout(()=>nudge("idle"),60000); };
+["pointerdown","keydown","input"].forEach(ev=>addEventListener(ev,arm,{passive:true})); arm();
+document.addEventListener("mouseout",e=>{ if(e.clientY<=0&&!e.relatedTarget) nudge("exit"); });
+$("#nudgeX").onclick=()=>$("#nudge").hidden=true; $("#nudgeGo").onclick=()=>track("nudge_click",state.carId);
+const stg=$(".stage"), vch=$("#voucher");
+stg.addEventListener("pointermove",e=>{ if(reduce||!vch.classList.contains("out")) return; const r=vch.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; vch.style.animation="none"; vch.style.opacity=1; vch.style.transform=`perspective(700px) rotateY(${x*20}deg) rotateX(${-y*16}deg) scale(1.03)`; });
+stg.addEventListener("pointerleave",()=>{ if(vch.style.animation==="none") vch.style.transform="none"; });
+(function(){ const r=$("#reel"), list=SP.concat(CARS.filter(v=>!SP.includes(v)).slice(0,6)); const mk=()=>list.map(v=>{ const f=el("button","rc"); f.type="button"; f.setAttribute("aria-label","Ver "+carName(v)); const im=new Image(); im.alt=""; im.referrerPolicy="no-referrer"; im.onerror=()=>f.remove(); im.src=v.foto; f.append(im,el("span","",v.marca+" "+v.modelo)); f.onclick=()=>{ pick(v); go("vehicles"); }; return f; }); const t=el("div","rt"); t.append(...mk(),...mk()); r.append(t); })();
+try{ const v=CARS.find(x=>x.id===localStorage.getItem("gilcar-last")); if(v){ const b=$("#resume"); b.hidden=false; b.textContent="Continuar com "+v.marca+" "+v.modelo; b.onclick=()=>{ pick(v); $("#toSchedule").click(); track("resume_click",v.id); }; } }catch(e){}
+typeChips(); spot(0);
 track("page_view"); renderCars(); go("hero"); openGift();
 </script>
 </body>
