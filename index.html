@@ -288,6 +288,9 @@ h2{background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;
 .na .chipsrow{margin-bottom:14px}
 .na .nabtn{display:grid;gap:10px}.na .nabtn .btn{min-height:56px;font-size:22px}
 @media(min-width:760px){.na{grid-template-columns:1.15fr 1fr}.na .naph{aspect-ratio:auto;min-height:340px}.na .nabody{padding:26px 26px 28px;align-self:center}.na .naph:after{display:none}}
+.naleft{min-width:0;display:flex;flex-direction:column}.naleft .naph{flex:1}
+.nathumbs{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0c0c10;scrollbar-width:none}.nathumbs::-webkit-scrollbar{display:none}
+.nathumbs button{flex:none;width:64px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#1b1b1f;opacity:.7}.nathumbs button.on{border-color:var(--gold);opacity:1}.nathumbs img{width:100%;height:100%;object-fit:cover}
 .nophoto{display:grid;place-items:center;height:100%;color:var(--mut);font-size:14px}.nudge2{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(37,211,102,.5);border-radius:12px;background:rgba(18,140,74,.15);font-size:15px}.nudge2 a{color:#6be3a2;font-weight:700}
 dialog#qv{border:0;padding:0;background:transparent;color:#fff;width:min(560px,94vw);max-height:92vh;overflow:visible;margin:auto}
 dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
@@ -498,7 +501,7 @@ const CONFIG = {
      NÃO se atualiza sozinho: apague a linha do carro vendido e acrescente os novos.
      Formato: marca|modelo|versão|ano|código do anúncio|nome da foto (sem .jpg) */
   veiculos: `
-VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO COM TETO SOLAR|2024/2024|novotcross24|
+VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO COM TETO SOLAR|2024/2024|5875951|12_044133
 BMW|118i|1.5 12V GASOLINA SPORT GP STEPTRONIC|2022/2023|5827228|12_111746
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2025|5660068|1_114915
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2024|5613764|7_112825
@@ -576,13 +579,13 @@ VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2024/2024|5729406|14_042547
     "5654423":["18:00"], "5683600":["20:00"], "5827228":["19:00"]
   },
   /* VITRINE: ids dos carros em destaque na primeira tela (os mais top da Gilcar) */
-  destaques: ["novotcross24","5632672","5853776","5687541","5654423","5827228","5683600"],
+  destaques: ["5875951","5632672","5853776","5687541","5654423","5827228","5683600"],
   /* EM PREPARAÇÃO: ids dos carros que ainda não estão prontos. Eles NÃO aparecem no site. */
   emPreparacao: [],
   /* ACABOU DE ENTRAR NO ESTOQUE: ids que recebem o aviso. Apague o id quando o carro deixar de ser novidade. */
-  novos: ["novotcross24"],
+  novos: ["5875951"],
   /* DADOS EXTRAS por id: foto (link ou imagem) e link do anúncio, para carros sem código no AutoCerto */
-  extras: { "novotcross24": { foto: "", link: "https://gilcar.com.br/Veiculos" } },
+  extras: { "5875951": { foto: "", link: "https://gilcar.com.br/Veiculo/t-cross-1.4-250-tsi-total-flex-highline-automatico-2024/5875951/detalhes", galeria: ["12_044133", "3_044132", "3_044133", "4_044133", "5_044133", "2_044132", "10_044133", "1_044132", "7_044133"] } },
   reservados: [],
   /* Reservas por data específica. Formato: { "AAAA-MM-DD": ["15:00"] } */
   reservadosDatas: {},
@@ -763,11 +766,14 @@ function renderNew(filtering){
     const a=el("article","na"), ph=el("div","naph");
     if(v.foto){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.replaceWith(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto em breve"})); }; im.src=v.foto; ph.append(im); } else ph.append(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto em breve"}));
     ph.append(el("span","badge b2",v.ano)); ph.onclick=()=>openQV(v.id);
+    const gal=(CONFIG.extras[v.id]||{}).galeria||[]; let th=null;
+    if(gal.length>1){ th=el("div","nathumbs"); gal.forEach((f,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const im=new Image(); im.loading="lazy"; im.alt=""; im.referrerPolicy="no-referrer"; im.src=`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`; b.append(im);
+      b.onclick=e=>{ e.stopPropagation(); const main=ph.querySelector("img"); if(main) main.src=im.src; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); track("details_click",v.id,{foto:i+1}); }; th.append(b); }); }
     const b=el("div","nabody"), ey=el("span","eyebrow"); ey.append(el("i"),"Acabou de entrar no estoque");
     const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
     const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto"), mr=el("a","link more","Ver detalhes no site ↗");
     pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id); mr.href=v.link; mr.target="_blank"; mr.rel="noopener"; mr.dataset.id=v.id;
-    bt.append(pk,vw,mr); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),ch,bt); a.append(ph,b); return a; }));
+    bt.append(pk,vw,mr); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
 }
 function filterCars(){
   const words=plain($("#search").value).split(/\s+/).filter(Boolean), filtering=!!(tipo||words.length);
