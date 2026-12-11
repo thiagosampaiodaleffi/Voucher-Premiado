@@ -157,6 +157,12 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
 .rbtn.waze{background:#33ccff;color:#052a38;border-color:#33ccff}
 .map{grid-column:1/-1;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#1b1b1f;aspect-ratio:16/6;min-height:260px}.mapcard{height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 32px,#15151a}.mapcard svg{width:44px;height:44px;fill:var(--red);filter:drop-shadow(0 0 12px var(--red))}.mapcard strong{font-size:20px}.mapcard span{color:var(--mut)}.mapbtns{margin-top:10px}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.route.meet{display:block;text-align:center;padding:34px 22px 26px;background:radial-gradient(70% 90% at 50% 0%,rgba(227,6,19,.28),rgba(14,14,19,.96) 70%)}
+.route.meet h2{text-align:center;font-size:clamp(44px,10vw,76px);margin:0 0 8px}
+.route.meet h2 em{color:var(--red);font-style:inherit;text-shadow:0 0 26px rgba(227,6,19,.6)}
+.meet-sub{max-width:520px;margin:0 auto 22px;font-size:18px;color:#e6e6ea}
+.route.meet .map{aspect-ratio:16/10;min-height:300px;max-width:760px;margin:0 auto 20px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,60,70,.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.route.meet .routebtns{justify-content:center}
 .rbtn.zap{background:#128c4a;border-color:#128c4a}.tel{color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .route.inline{margin:22px auto;text-align:left;max-width:640px;grid-template-columns:1fr}
 [data-routes-inline] a{color:#fff;margin:0 4px}
@@ -310,6 +316,14 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .qv-body{padding:4px 20px 20px;margin-top:-34px;position:relative;z-index:3}
 .qv-body h3{font:italic 900 clamp(30px,6vw,42px)/1 var(--display);text-transform:uppercase}
 .qv-ver{color:var(--mut);margin:6px 0 10px}
+.qv-thumbs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}.qv-thumbs:empty{display:none}
+.qv-thumbs button{flex:none;width:84px;height:62px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#1b1b1f;cursor:pointer}.qv-thumbs button.on{border-color:var(--red)}.qv-thumbs img{width:100%;height:100%;object-fit:cover}
+.qv-count{flex:none;align-self:center;font-size:13px;color:var(--mut);padding:0 8px;white-space:nowrap}
+.spec-h{font:italic 900 22px/1 var(--display);text-transform:uppercase;color:var(--gold);margin:10px 0 8px;letter-spacing:.04em}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs>div{background:#16161a;padding:9px 12px}.specs dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.specs dd{font-size:15px;font-weight:600;margin-top:2px}
+.specs .wide{grid-column:1/-1}.specs ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.specs li{font-size:13px;padding:2px 10px;border:1px solid rgba(255,255,255,.2);border-radius:20px}
+@media(max-width:420px){.specs{grid-template-columns:1fr}}
 .qv-actions{display:grid;gap:10px;margin-top:14px}.qv-actions .btn{min-height:56px;font-size:22px}
 /* agendamento */
 .ficha{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:18px;border:1px solid rgba(255,60,70,.5);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(227,6,19,.18),rgba(14,14,19,.96) 60%);box-shadow:0 14px 40px rgba(227,6,19,.18)}
@@ -318,7 +332,8 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .ficha .fph:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(10,10,14,.95))}
 .ficha .badge{z-index:2}
 .ficha .fi{padding:12px 16px 16px}.ficha small.k{display:block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.ficha strong{display:block;font:italic 900 30px/1.05 var(--display);text-transform:uppercase;margin-top:2px}
+.ficha strong{display:block;position:relative;font:italic 900 clamp(38px,8vw,50px)/.95 var(--display);letter-spacing:.015em;text-transform:uppercase;margin-top:4px;padding-bottom:10px;background:linear-gradient(180deg,#fff 35%,#ffd36b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 14px rgba(227,6,19,.45))}
+.ficha strong:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red),#ff6a72);box-shadow:0 0 12px rgba(227,6,19,.8)}
 .ficha .ver{color:var(--mut);font-size:14px;margin:4px 0 10px}
 .chipsrow{display:flex;gap:6px;flex-wrap:wrap}.chipsrow span{font-size:12px;font-weight:600;padding:3px 10px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.05)}
 @media(min-width:620px){.ficha{grid-template-columns:46% 1fr}.ficha .fph{aspect-ratio:auto;min-height:190px}.ficha .fph:after{display:none}}
@@ -393,7 +408,6 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
     <div class="tools"><label class="field"><span>Pesquisar por modelo</span><input id="search" type="search" placeholder="Ex.: Onix, Corolla, T-Cross"></label></div>
     <div class="chips" id="brands" role="group" aria-label="Filtrar por tipo de carro"></div>
     <div class="tools2"><button class="link" type="button" id="clearF" hidden>Limpar filtro</button></div>
-    <div class="nudge2" id="helpNudge" hidden>Não decidiu ainda? <a id="helpLink" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a> e receba ajuda para escolher.</div>
     <div class="cars" id="cars"></div>
     <p class="hint" id="noResult" hidden>Nenhum veículo encontrado.</p>
     <div class="actions"><button class="link" type="button" id="moreCars">Mostrar mais veículos</button></div>
@@ -408,8 +422,8 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 <dialog id="qv" aria-labelledby="qvTitle"><div class="qv-in">
   <button class="qv-x" id="qvClose" type="button" aria-label="Fechar">×</button>
   <div class="qv-img"><img id="qvImg" alt=""><button class="qv-nav prev" id="qvPrev" type="button" aria-label="Carro anterior">‹</button><button class="qv-nav next" id="qvNext" type="button" aria-label="Próximo carro">›</button><span class="badge b1" id="qvBrand"></span><span class="badge b2" id="qvYear"></span><span class="badge newb" id="qvNew" hidden>Acabou de entrar no estoque</span></div>
-  <div class="qv-body"><h3 id="qvTitle"></h3><p class="qv-ver" id="qvVer"></p><p class="hot big"><i></i><span id="qvHot"></span></p>
-    <div class="qv-actions"><button class="btn" id="qvPick" type="button">Quero este e agendar</button><a class="btn alt more" id="qvMore" target="_blank" rel="noopener">Ver detalhes no site</a></div>
+  <div class="qv-body"><h3 id="qvTitle"></h3><p class="qv-ver" id="qvVer"></p><div class="qv-thumbs" id="qvThumbs"></div><h4 class="spec-h">Ficha técnica</h4><dl class="specs" id="qvSpecs"></dl><p class="hot big"><i></i><span id="qvHot"></span></p>
+    <div class="qv-actions"><button class="btn" id="qvPick" type="button">Quero este e agendar</button></div>
     <p class="micro">Visita sem compromisso · Voucher na loja</p></div>
 </div></dialog>
 
@@ -440,8 +454,7 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 
     <div class="nudge" id="nudge" role="status" hidden>Falta pouco! Escolha uma data e um horário para garantir o seu Voucher.</div>
     <div class="resumo" id="resumo" aria-live="polite"></div>
-    <div class="actions"><button class="btn" type="submit">Confirmar meu agendamento</button><p class="micro">Você será levado ao WhatsApp da Gilcar. É só tocar em enviar.</p><button class="link" type="button" id="back">Trocar de veículo</button></div>
-    <div class="ig" data-ig="schedule"></div>
+    <div class="actions"><button class="btn" type="submit">Confirmar meu agendamento</button><p class="micro">Você será levado ao WhatsApp da Gilcar. É só tocar em enviar.</p></div>
   </form>
 </section>
 
@@ -466,21 +479,12 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
   <div class="actions"><button class="btn alt" id="ics" type="button">Adicionar à minha agenda</button><button class="link" id="share" type="button" hidden>Compartilhar com quem vai junto</button><button class="link" id="edit">Corrigir meus dados</button></div>
 </section>
 </main>
-<section class="route" id="route" aria-labelledby="rt">
-  <div>
-    <p class="tag"><i></i>Venha nos visitar</p>
-    <h2 id="rt">Onde estamos</h2>
-    <address>Av. Senador Vergueiro, 4647 – Rudge Ramos<br>São Bernardo do Campo – SP<br><a class="tel" href="tel:+551143676767">(11) 4367-6767</a></address>
-  </div>
+<section class="route meet" id="route" aria-labelledby="rt">
+  <p class="tag"><i></i>Venha nos visitar</p>
+  <h2 id="rt">Conheça a <em>Gilcar</em></h2>
+  <p class="meet-sub">Desde 1972 em Rudge Ramos. Venha escolher o seu próximo carro e retirar o seu Voucher.</p>
+  <div class="map" id="map"><button type="button" class="rbtn" id="loadMap">Ver mapa aqui na página</button></div>
   <div class="routebtns" data-routes data-contact></div>
-  <div class="map" id="map">
-    <div class="mapcard">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-      <strong>Gilcar · Rudge Ramos</strong>
-      <span>Av. Senador Vergueiro, 4647 – São Bernardo do Campo</span>
-      <div class="mapbtns"><button type="button" class="rbtn" id="loadMap">Ver mapa aqui na página</button></div>
-    </div>
-  </div>
 </section>
 
 <footer class="wrap">Gilcar · Av. Senador Vergueiro, 4647 – Rudge Ramos, São Bernardo do Campo – SP · (11) 4367-6767 · <a href="https://www.instagram.com/gilcar_1972/" target="_blank" rel="noopener">Instagram @gilcar_1972</a> · <span data-routes-inline></span><br>Voucher mediante comparecimento presencial, conforme as condições da campanha.</footer>
@@ -884,10 +888,9 @@ function card(v){
   if(v.novo) ph.append(el("span","badge newb","Acabou de entrar"));
   const n=visitCount(v.id); if(n>0) ph.append(el("span","badge hotb","🔥 "+n+(n===1?" visita hoje":" visitas hoje")));
   const info=el("div","info"); info.append(el("strong","",`${v.marca} ${v.modelo}`), el("small","",v.versao));
-  const row=el("div","row"), vw=el("button","view","Visualizar"), b=el("button","choose","Quero este"), a=el("a","more","Ver detalhes no site ↗");
+  const row=el("div","row"), vw=el("button","view","Visualizar"), b=el("button","choose","Quero este");
   vw.type="button"; vw.onclick=()=>openQV(v.id); b.type="button"; b.onclick=()=>pickCar(v); b.setAttribute("aria-pressed","false");
-  a.href=v.link; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label","Ver detalhes de "+carName(v)+" no site da Gilcar");
-  row.append(vw,b); c.append(ph,info,row,a); return c;
+    row.append(vw,b); c.append(ph,info,row); return c;
 }
 function renderNew(filtering){
   const box=$("#newArrival"), news=filtering?[]:CARS.filter(v=>v.novo); box.hidden=!news.length;
@@ -900,9 +903,9 @@ function renderNew(filtering){
       b.onclick=e=>{ e.stopPropagation(); const main=ph.querySelector("img"); if(main) main.src=im.src; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); track("details_click",v.id,{foto:i+1}); }; th.append(b); }); }
     const b=el("div","nabody"), ey=el("span","eyebrow"); ey.append(el("i"),"Acabou de entrar no estoque");
     const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
-    const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto"), mr=el("a","link more","Ver detalhes no site ↗");
-    pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id); mr.href=v.link; mr.target="_blank"; mr.rel="noopener"; mr.dataset.id=v.id;
-    bt.append(pk,vw,mr); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
+    const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto");
+    pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id);
+    bt.append(pk,vw); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
 }
 function filterCars(){
   const words=plain($("#search").value).split(/\s+/).filter(Boolean), filtering=!!(tipo||words.length);
@@ -919,19 +922,72 @@ function filterCars(){
 $("#clearF").onclick=()=>{ tipo=""; $("#search").value=""; limit=PAGE; renderChips(); filterCars(); };
 /* visualização rápida */
 const qv=$("#qv");
+
+function specsOf(v){
+  const u=v.versao.toUpperCase(), r=[];
+  const [fab,mod]=v.ano.split("/");
+  r.push(["Marca",v.marca],["Modelo",v.modelo],["Versão",v.versao],["Ano fabricação / modelo",fab+" / "+(mod||fab)]);
+  const mt=u.match(/^(\d\.\d)/); if(mt){ let m=mt[1]; if(/V6/.test(u)) m+=" V6"; if(/V8/.test(u)) m+=" V8"; r.push(["Motor",m+(/TURBO|TSI|TGDI|TCI|T270|T200/.test(u)?" turbo":"")]); }
+  let comb=""; if(/PHEV/.test(u)) comb="Híbrido plug-in"; else if(/HYBRID|HEV/.test(u)) comb=/FLEX/.test(u)?"Híbrido flex":"Híbrido"; else if(/FLEX/.test(u)) comb="Flex (gasolina e etanol)"; else if(/GASOLINA/.test(u)) comb="Gasolina";
+  if(comb) r.push(["Combustível",comb]);
+  let cb="Automático"; if(/MANUAL/.test(u)) cb="Manual"; else if(/CVT|XTRONIC/.test(u)) cb="Automático CVT"; else if(/DCT/.test(u)) cb="Automático dupla embreagem (DCT)"; else if(/STEPTRONIC/.test(u)) cb="Automático Steptronic"; else if(/TIPTRONIC/.test(u)) cb="Automático Tiptronic"; else if(/AT6/.test(u)) cb="Automático de 6 marchas"; else if(/DHT/.test(u)) cb="Híbrido DHT";
+  r.push(["Câmbio",cb]);
+  if(/AWD|XDRIVE/.test(u)) r.push(["Tração","Integral (AWD)"]);
+  r.push(["Carroceria",v.tags[v.tags.length-1]]);
+  if(/4P/.test(u)) r.push(["Portas","4 portas"]);
+  if(/TETO SOLAR/.test(u)) r.push(["Teto","Teto solar"]);
+  const f=(CONFIG.extras[v.id]||{}).ficha||{};
+  [["km","Quilometragem"],["cor","Cor"],["preco","Preço"],["final","Final da placa"]].forEach(([k,l])=>{ if(f[k]) r.push([l,f[k]]); });
+  return {rows:r,opc:f.opcionais||[]};
+}
+
+/* galeria completa: usa a lista conhecida e procura as demais fotos do anúncio (padrão N_HHMMSS do AutoCerto) */
+const GAL={};
+const photoUrl=(id,f)=>`https://www.autocerto.com/fotos/8454/${id}/${f}.jpg`;
+function shiftTs(ts,d){ let t=(+ts.slice(0,2))*3600+(+ts.slice(2,4))*60+(+ts.slice(4,6))+d; t=(t+86400)%86400; return String(Math.floor(t/3600)).padStart(2,"0")+String(Math.floor(t%3600/60)).padStart(2,"0")+String(t%60).padStart(2,"0"); }
+function probe(url){ return new Promise(res=>{ const i=new Image(); i.referrerPolicy="no-referrer"; i.onload=()=>res(i.naturalWidth>40); i.onerror=()=>res(false); i.src=url; }); }
+function buildGallery(v){
+  const th=$("#qvThumbs"); th.replaceChildren();
+  const g=GAL[v.id]||(GAL[v.id]={files:[],done:false,running:false});
+  const known=(CONFIG.extras[v.id]||{}).galeria||[];
+  const cover=(v.foto.match(/\/([^\/]+)\.jpg$/)||[])[1];
+  [...known,cover].filter(Boolean).forEach(f=>{ if(!g.files.includes(f)) g.files.push(f); });
+  const sortF=()=>g.files.sort((a,b)=>(parseInt(a)-parseInt(b))||a.localeCompare(b));
+  const draw=()=>{
+    if(QV.list[QV.i]!==v.id) return;
+    sortF(); th.replaceChildren();
+    if(g.files.length<2) return;
+    const cur=$("#qvImg").src;
+    g.files.forEach((f,i)=>{ const u=photoUrl(v.id,f), b=el("button",cur===u?"on":""); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const im=new Image(); im.loading="lazy"; im.alt=""; im.referrerPolicy="no-referrer"; im.src=u; b.append(im);
+      b.onclick=()=>{ const m=$("#qvImg"); m.src=u; m.style.visibility="visible"; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }; th.append(b); });
+    th.append(el("span","qv-count",g.files.length+" fotos"));
+  };
+  draw();
+  if(g.done||g.running||!cover) return;
+  g.running=true;
+  const m=cover.match(/^(\d+)_(\d{6})$/); if(!m){ g.running=false; return; }
+  const jobs=[]; for(let n=1;n<=30;n++) for(const d of [0,-1,1,-2,2]){ const f=n+"_"+shiftTs(m[2],d); if(!g.files.includes(f)) jobs.push(f); }
+  let k=0; const worker=async()=>{ while(k<jobs.length){ const f=jobs[k++]; if(await probe(photoUrl(v.id,f))){ if(!g.files.includes(f)){ g.files.push(f); draw(); } } } };
+  Promise.all(Array.from({length:8},worker)).then(()=>{ g.done=true; g.running=false; draw(); });
+}
+function renderSpecs(v){
+  const {rows,opc}=specsOf(v), dl=$("#qvSpecs"); dl.replaceChildren();
+  rows.forEach(([k,val])=>{ const d=el("div",(k==="Versão"?"wide":"")); d.append(el("dt","",k),el("dd","",val)); dl.append(d); });
+  if(opc.length){ const d=el("div","wide"), ul=el("ul"); opc.forEach(o=>ul.append(el("li","",o))); d.append(el("dt","","Itens e opcionais"),ul); dl.append(d); }
+  buildGallery(v);
+}
 function fillQV(){
   const v=CARS.find(x=>x.id===QV.list[QV.i]); if(!v) return;
   const im=$("#qvImg"); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.style.visibility="visible"; im.onerror=()=>{ im.style.visibility="hidden"; }; if(v.foto) im.src=v.foto; else { im.removeAttribute("src"); im.style.visibility="hidden"; }
   $("#qvNew").hidden=!v.novo; $("#qvBrand").textContent=v.marca; $("#qvYear").textContent=v.ano; $("#qvTitle").textContent=v.modelo; $("#qvVer").textContent=v.versao;
-  $("#qvHot").textContent=aviso(visitCount(v.id));
-  const m=$("#qvMore"); m.href=v.link; m.dataset.id=v.id;
-  $("#qvPick").onclick=()=>{ qv.close(); pickCar(v); $("#toSchedule").click(); };
+  $("#qvHot").textContent=aviso(visitCount(v.id)); renderSpecs(v);
+    $("#qvPick").onclick=()=>{ qv.close(); pickCar(v); $("#toSchedule").click(); };
 }
 function openQV(id){
   if(!QV.list.includes(id)) QV.list=CARS.map(v=>v.id);
   QV.i=QV.list.indexOf(id); fillQV(); if(!qv.open&&qv.showModal) qv.showModal();
   track("quickview_open",id);
-  if(++qvOpens>=3&&!state.car){ $("#helpNudge").hidden=false; $("#helpLink").href=wa("Olá, Gilcar! Estou vendo os carros no site e preciso de ajuda para escolher."); }
+  
 }
 const stepQV=d=>{ QV.i=(QV.i+d+QV.list.length)%QV.list.length; fillQV(); };
 $("#qvPrev").onclick=()=>stepQV(-1); $("#qvNext").onclick=()=>stepQV(1); $("#qvClose").onclick=()=>qv.close();
@@ -1159,9 +1215,10 @@ document.querySelectorAll("[data-routes-inline]").forEach(s=>{ [["Google Maps",M
 $("#loadMap").onclick=()=>{
   const f=document.createElement("iframe");
   f.title="Mapa com a localização da Gilcar"; f.loading="lazy"; f.allowFullscreen=true; f.referrerPolicy="no-referrer-when-downgrade";
-  f.src="https://www.google.com/maps?q="+encodeURIComponent("Gilcar Veículos, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo SP")+"&z=16&hl=pt-BR&output=embed";
+  f.src="https://www.google.com/maps?q="+encodeURIComponent("Gilcar Veículos, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo SP")+"&z=17&hl=pt-BR&output=embed";
   $("#map").replaceChildren(f);
 };
+if("IntersectionObserver" in window){ new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ o.disconnect(); $("#loadMap").click(); } },{rootMargin:"300px"}).observe($("#map")); }
 const clearError = k => { $("#e-"+k).textContent=""; $("#"+k).removeAttribute("aria-invalid"); };
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 addEventListener("popstate",e=>show(e.state?.id||"hero"));
@@ -1177,13 +1234,12 @@ $("#toSchedule").onclick=()=>{
   const s=$("#summary"); s.replaceChildren(); s.hidden=true;
   const addHot=t=>{ const q=el("span","hot big"); q.append(el("i")); q.append(t); s.append(q); s.hidden=false; };
   if(needsNextDay()) addHot("Este veículo exige agendamento com 24h de antecedência: a primeira data disponível é amanhã.");
-  if(state.carId) addHot(aviso(visitCount(state.carId)));
+  addHot("Falta pouco para você agendar sua visita e garantir seu Voucher!");
   if(!state.month){ state.month=today(); state.month.setDate(1); }
   seg("g-fin","fin"); seg("g-troca","troca",trocaToggle); trocaToggle();
   renderCalendar(); renderSlots(); renderQuick(); renderNextFree(); renderResumo(); go("schedule");
   clearTimeout(nudgeT); $("#nudge").hidden=true; nudgeT=setTimeout(()=>{ if(!state.done&&!(state.date&&state.time)&&!$("#schedule").hidden){ $("#nudge").hidden=false; $("#nextFree").classList.add("pulse"); } },20000);
 };
-$("#back").onclick=()=>go("vehicles");
 $("#giftImg").src=$("#box").children[0].src;
 $("#ics").onclick=()=>{
   track("ics_click",state.carId);
