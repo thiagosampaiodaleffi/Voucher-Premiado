@@ -163,7 +163,9 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 
 .meet-sub{max-width:520px;margin:0 auto 22px;font-size:18px;color:#e6e6ea}
 .route.meet .map{aspect-ratio:16/10;min-height:300px;max-width:760px;margin:0 auto 20px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,60,70,.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}
 .route.meet .routebtns{justify-content:center}
-.rbtn.zap{background:#128c4a;border-color:#128c4a}.tel{color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.rbtn.zap{background:#128c4a;border-color:#128c4a}
+.rbtn.tt{background:#000;border-color:rgba(255,255,255,.55)}.rbtn.yt{background:#e5000f;border-color:#e5000f}.rbtn.th{background:#141414;border-color:rgba(255,255,255,.55)}
+.rbtn.tt svg,.rbtn.yt svg,.rbtn.th svg{fill:#fff}.tel{color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .route.inline{margin:22px auto;text-align:left;max-width:640px;grid-template-columns:1fr}
 [data-routes-inline] a{color:#fff;margin:0 4px}
 @media(max-width:700px){.map{aspect-ratio:auto;height:300px}.route{grid-template-columns:1fr;padding:20px 16px}.routebtns{flex-direction:column}.rbtn{justify-content:center;width:100%}}
@@ -327,16 +329,16 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .qv-actions{display:grid;gap:10px;margin-top:14px}.qv-actions .btn{min-height:56px;font-size:22px}
 /* agendamento */
 .ficha{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:18px;border:1px solid rgba(255,60,70,.5);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(227,6,19,.18),rgba(14,14,19,.96) 60%);box-shadow:0 14px 40px rgba(227,6,19,.18)}
-.ficha .fph{position:relative;aspect-ratio:16/9;background:#15151a;display:grid;place-items:center;font-size:44px}
-.ficha .fph img{width:100%;height:100%;object-fit:cover}
-.ficha .fph:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(10,10,14,.95))}
+.ficha .fph{position:relative;aspect-ratio:4/3;background:#0d0d11;display:grid;place-items:center;font-size:44px;overflow:hidden}
+.ficha .fph:before{content:"";position:absolute;inset:-20px;background:var(--bg,none) center/cover no-repeat;filter:blur(24px) brightness(.45) saturate(1.2)}
+.ficha .fph img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+
 .ficha .badge{z-index:2}
 .ficha .fi{padding:12px 16px 16px}.ficha small.k{display:block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .ficha strong{display:block;position:relative;font:italic 900 clamp(38px,8vw,50px)/.95 var(--display);letter-spacing:.015em;text-transform:uppercase;margin-top:4px;padding-bottom:10px;background:linear-gradient(180deg,#fff 35%,#ffd36b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 14px rgba(227,6,19,.45))}
 .ficha strong:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red),#ff6a72);box-shadow:0 0 12px rgba(227,6,19,.8)}
 .ficha .ver{color:var(--mut);font-size:14px;margin:4px 0 10px}
 .chipsrow{display:flex;gap:6px;flex-wrap:wrap}.chipsrow span{font-size:12px;font-weight:600;padding:3px 10px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.05)}
-@media(min-width:620px){.ficha{grid-template-columns:46% 1fr}.ficha .fph{aspect-ratio:auto;min-height:190px}.ficha .fph:after{display:none}}
 .step{margin-bottom:18px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:var(--glass)}
 .step>h3{display:flex;align-items:center;gap:10px;font:italic 900 24px/1 var(--display);text-transform:uppercase;margin-bottom:12px}
 .step>h3 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);font-size:16px;font-style:normal}
@@ -506,7 +508,9 @@ const CONFIG = {
   whatsapp: "551143676767",
   /* PAINEL: o site envia cliques e agendamentos para o seu painel privado. Chave pública (segura por projeto). */
   painel: { url: "https://fhmbkwclvtabcsdwcpvt.supabase.co", chave: "sb_publishable_VHx_9Gl4I2kFtTRXe-UA7A_208yijHK" },
-  instagram: "https://www.instagram.com/gilcar_1972/",   // destino do botão "Ver detalhes"
+  instagram: "https://www.instagram.com/gilcar_1972/",
+  /* REDES: o botão só aparece quando o link está preenchido. Cole aqui o link do perfil de cada rede. */
+  redes: { tiktok: "", youtube: "", threads: "https://www.threads.com/@gilcar_1972" },
 
   /* VEÍCULOS: estoque copiado de gilcar.com.br/Veiculos em 06/12/2026.
      NÃO se atualiza sozinho: apague a linha do carro vendido e acrescente os novos.
@@ -718,7 +722,7 @@ VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2024/2024|5729406|14_042547
   /* ACABOU DE ENTRAR NO ESTOQUE: ids que recebem o aviso. Apague o id quando o carro deixar de ser novidade. */
   novos: ["5875951"],
   /* DADOS EXTRAS por id: foto (link ou imagem) e link do anúncio, para carros sem código no AutoCerto */
-  extras: { "5875951": { foto: "", link: "https://gilcar.com.br/Veiculo/t-cross-1.4-250-tsi-total-flex-highline-automatico-2024/5875951/detalhes", galeria: ["12_044133", "3_044132", "3_044133", "4_044133", "5_044133", "2_044132", "10_044133", "1_044132", "7_044133"] } },
+  extras: { "5875951": { foto: "", galeria: ["12_044133", "3_044132", "3_044133", "4_044133", "5_044133", "2_044132", "10_044133", "1_044132", "7_044133"] } },
   reservados: [],
   /* Reservas por data específica. Formato: { "AAAA-MM-DD": ["15:00"] } */
   reservadosDatas: {},
@@ -825,7 +829,6 @@ const CARS = CONFIG.veiculos.trim().split("\n").filter(Boolean).map(line=>{
   const slug = plain(`${modelo} ${versao} ${ano.split("/")[1]}`).replace(/ /g,"-");
   return { marca,modelo,versao,ano,id,
     foto:(CONFIG.extras[id]&&CONFIG.extras[id].foto)||(arquivo?`https://www.autocerto.com/fotos/8454/${id}/${arquivo}.jpg`:""),
-    link:(CONFIG.extras[id]&&CONFIG.extras[id].link)||`https://gilcar.com.br/Veiculo/${slug}/${id}/detalhes`,
     novo:CONFIG.novos.includes(id) };
 });
 CARS.splice(0,CARS.length,...CARS.filter(v=>!CONFIG.emPreparacao.includes(v.id)));
@@ -1084,7 +1087,7 @@ const wkday=d=>d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:
 function renderFicha(box,small){
   const v=CARS.find(x=>x.id===state.carId); box.replaceChildren();
   const ph=el("div","fph");
-  if(v){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.remove(); ph.prepend("🚗"); }; ph.append(im,el("span","badge b1",v.marca),el("span","badge b2",v.ano)); if(v.foto) im.src=v.foto; else im.onerror(); } else ph.textContent="🚗";
+  if(v){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.remove(); ph.prepend("🚗"); }; ph.append(im,el("span","badge b1",v.marca),el("span","badge b2",v.ano)); if(v.foto){ im.src=v.foto; ph.style.setProperty("--bg",`url("${v.foto}")`); } else im.onerror(); } else ph.textContent="🚗";
   const fi=el("div","fi"); fi.append(el("small","k",small||"Veículo escolhido"),el("strong","",v?`${v.marca} ${v.modelo}`:(state.car||"A definir com a equipe")));
   fi.append(el("p","ver",v?v.versao:"Nossa equipe ajuda você a escolher na visita."));
   const ch=el("div","chipsrow"); if(v&&v.novo) ch.append(el("span","new","★ Acabou de entrar no estoque")); (v?["Ano "+v.ano,"Visita sem compromisso","Voucher na loja"]:["Visita sem compromisso","Voucher na loja"]).forEach(t=>ch.append(el("span","",t))); fi.append(ch);
@@ -1209,7 +1212,9 @@ const NAV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 21l8-4 8
 function routeLink(cls,icon,label,href){ const a=el("a","rbtn "+cls); a.innerHTML=icon+"<span></span>"; a.lastChild.textContent=label; a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
 document.querySelectorAll("[data-routes]").forEach(box=>{
   box.append(routeLink("waze",NAV,"Traçar rota no Waze",WAZE_URL),routeLink("maps",PIN,"Traçar rota no Google Maps",MAPS_URL));
-  if(box.hasAttribute("data-contact")) box.append(routeLink("ig",IGSVG,"Instagram @gilcar_1972",CONFIG.instagram)); if(box.hasAttribute("data-contact")) box.prepend(routeLink("zap",CHAT,"Chamar no WhatsApp",wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.")));
+  if(box.hasAttribute("data-contact")) { box.append(routeLink("ig",IGSVG,"Instagram @gilcar_1972",CONFIG.instagram));
+    const R=CONFIG.redes||{}, SV={tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3v6.6a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.3a2.8 2.8 0 1 0 1.9 2.6V3h3.2z"/></svg>',yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',th:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="20" font-weight="800" font-family="Arial,sans-serif">@</text></svg>'};
+    [["tt","TikTok",R.tiktok],["yt","YouTube",R.youtube],["th","Threads",R.threads]].forEach(([c,n,u])=>{ if(u) box.append(routeLink(c,SV[c],n,u)); }); } if(box.hasAttribute("data-contact")) box.prepend(routeLink("zap",CHAT,"Chamar no WhatsApp",wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.")));
 });
 document.querySelectorAll("[data-routes-inline]").forEach(s=>{ [["Google Maps",MAPS_URL],["Waze",WAZE_URL]].forEach(([t,u])=>{ const a=el("a","",t); a.href=u; a.target="_blank"; a.rel="noopener"; s.append(a); }); });
 $("#loadMap").onclick=()=>{
