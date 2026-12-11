@@ -274,7 +274,8 @@ h2{background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;
 .chipsrow span.new{border-color:var(--gold);color:var(--gold)}.fcard .fi{position:relative}.fcard .badge.newb{top:8px;right:8px;font-size:11px;padding:3px 8px}
 .newarea{margin:0 0 26px}
 .na{position:relative;display:grid;grid-template-columns:1fr;border:1px solid var(--gold);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,rgba(255,201,74,.16),rgba(14,14,19,.97) 55%);box-shadow:0 18px 60px rgba(255,201,74,.16)}
-.na+.na{margin-top:16px}.cars{grid-template-columns:1fr!important;gap:18px!important}.cars .na+.na{margin-top:0}
+.na+.na{margin-top:16px}.morefotos{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}.galar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:26px;line-height:1;cursor:pointer;padding:0}.galar.pv{left:8px}.galar.nx{right:8px}@media(max-width:620px){.morefotos{font-size:11px;padding:5px 9px;left:6px;bottom:6px}.galar{width:30px;height:30px;font-size:20px}}
+.cars{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.cars .na+.na{margin-top:0}.cars .na{grid-template-columns:1fr!important;border-radius:16px}.cars .na .naph{aspect-ratio:4/3!important;min-height:0!important}.cars .na .naph:after{display:block}.cars .na .nabody{padding:14px 14px 16px!important;align-self:auto!important}.cars .na h3{font-size:clamp(22px,3.2vw,34px)}.cars .na .ver{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cars .na .nabtn .btn{min-height:46px;font-size:17px}.cars .na .nathumbs button{width:52px;height:38px}@media(min-width:1100px){.cars{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:620px){.cars{gap:8px!important}.cars .na .nabody{padding:10px 10px 12px!important}.cars .na h3{font-size:20px}.cars .na .eyebrow{font-size:10px;letter-spacing:.06em}.cars .na .ftitle,.cars .na dl.ftec,.cars .na .chipsrow{display:none}.cars .na .nabtn .btn{min-height:40px;font-size:14px;padding-inline:8px}.cars .na .price{font-size:16px}}
 .na .naph{position:relative;aspect-ratio:16/10;background:radial-gradient(60% 80% at 50% 40%,rgba(255,201,74,.18),#121217);display:grid;place-items:center;cursor:pointer;overflow:hidden}
 .na .naph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.na:hover .naph img{transform:scale(1.04)}
 .na .naph .soon{text-align:center;color:var(--mut);font-size:14px}.na .naph .soon b{display:block;font-size:54px;margin-bottom:4px}
@@ -866,7 +867,7 @@ function igBlock(k){
   a.querySelector("strong").textContent=IG_TEXT[k][0]; a.querySelector("small").textContent=IG_TEXT[k][1]; a.setAttribute("aria-label",IG_TEXT[k][0]+" – abrir Instagram @gilcar_1972"); return a;
 }
 document.querySelectorAll("[data-ig]").forEach(b=>b.replaceWith(igBlock(b.dataset.ig)));
-const PAGE = 12; let limit = PAGE, chosenId = "", brand = "";
+const PAGE = 9999; let limit = PAGE, chosenId = "", brand = "";
 function select(name,id=""){
   state.car=name; chosenId=id; state.carId=id;
   const v=CARS.find(x=>x.id===id);
@@ -919,11 +920,15 @@ function bigCard(v){
   const a=el("article","na"), ph=el("div","naph"), L=el("div","naleft"); a.dataset.id=v.id;
   if(v.foto){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.replaceWith(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto indisponível no momento"})); }; im.src=v.foto; ph.append(im); } else ph.append(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto indisponível no momento"}));
   ph.append(el("span","badge b2",v.ano)); ph.onclick=()=>openQV(v.id);
+  const mf=el("button","morefotos","📷 Ver mais fotos"); mf.type="button"; mf.onclick=e=>{ e.stopPropagation(); openQV(v.id); }; ph.append(mf);
   L.append(ph);
   const mk=gal=>{ if(gal.length<2||L.querySelector(".nathumbs")) return; const th=el("div","nathumbs");
     gal.forEach((f,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const im=new Image(); im.loading="lazy"; im.alt=""; im.referrerPolicy="no-referrer"; im.src=`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`; b.append(im);
       b.onclick=e=>{ e.stopPropagation(); let main=ph.querySelector("img"); if(!main){ main=new Image(); main.alt=carName(v); main.referrerPolicy="no-referrer"; ph.prepend(main); ph.querySelector(".soon")?.remove(); } main.src=im.src; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); track("details_click",v.id,{foto:i+1}); }; th.append(b); });
-    L.append(th); };
+    L.append(th);
+    const bts=[...th.querySelectorAll("button")]; const go=d=>{ let cur=bts.findIndex(x=>x.classList.contains("on")); cur=(cur+d+bts.length)%bts.length; bts[cur].click(); bts[cur].scrollIntoView({block:"nearest",inline:"center"}); };
+    ["‹","›"].forEach((t,i)=>{ const ar=el("button","galar "+(i?"nx":"pv"),t); ar.type="button"; ar.setAttribute("aria-label",i?"Próxima foto":"Foto anterior"); ar.onclick=e=>{ e.stopPropagation(); go(i?1:-1); }; ph.append(ar); });
+    mf.textContent="📷 Ver mais fotos ("+gal.length+")"; };
   const b=el("div","nabody"), ey=el("span","eyebrow"); ey.append(el("i"),v.novo?"Acabou de entrar no estoque":"Disponível no estoque");
   const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
   const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto");
