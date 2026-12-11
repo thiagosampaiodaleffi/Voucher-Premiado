@@ -369,6 +369,9 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .qvthumbs button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#15151a;cursor:pointer}
 .qvthumbs button.on{border-color:var(--red)}
 .qvthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+/* fotos inteiras, sem corte */
+.car .ph img,.fcard img,.na .naph img,.qv-img img,.ficha .fph img,.pickbar img,.sumtop img{object-fit:contain;background:#1b1b1f}
+.car:hover .ph img,.na:hover .naph img{transform:none}
 </style>
 </head>
 <body>
