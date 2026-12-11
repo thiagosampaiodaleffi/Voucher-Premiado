@@ -274,7 +274,7 @@ h2{background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;
 .chipsrow span.new{border-color:var(--gold);color:var(--gold)}.fcard .fi{position:relative}.fcard .badge.newb{top:8px;right:8px;font-size:11px;padding:3px 8px}
 .newarea{margin:0 0 26px}
 .na{position:relative;display:grid;grid-template-columns:1fr;border:1px solid var(--gold);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,rgba(255,201,74,.16),rgba(14,14,19,.97) 55%);box-shadow:0 18px 60px rgba(255,201,74,.16)}
-.na+.na{margin-top:16px}
+.na+.na{margin-top:16px}.cars{grid-template-columns:1fr!important;gap:18px!important}.cars .na+.na{margin-top:0}
 .na .naph{position:relative;aspect-ratio:16/10;background:radial-gradient(60% 80% at 50% 40%,rgba(255,201,74,.18),#121217);display:grid;place-items:center;cursor:pointer;overflow:hidden}
 .na .naph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.na:hover .naph img{transform:scale(1.04)}
 .na .naph .soon{text-align:center;color:var(--mut);font-size:14px}.na .naph .soon b{display:block;font-size:54px;margin-bottom:4px}
@@ -525,7 +525,6 @@ BMW|118i|1.5 12V GASOLINA SPORT GP STEPTRONIC|2022/2023|5827228|12_111746
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2025|5660068|1_114915
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2024|5613764|7_112825
 BMW|X4|2.0 16V GASOLINA XDRIVE30I M SPORT STEPTRONIC|2024/2024|5853776|14_111851
-BYD|DOLPHIN|44,9 KW ELÉTRICO GS|2026/2027|5766620|1_033849
 CHERY|TIGGO 5X PRO|1.5 TCI FLEX HYBRID CVT|2022/2023|5714582|16_042231
 CHERY|TIGGO 8|1.6 TGDI GASOLINA TXS MAX DRIVE DCT|2023/2024|5613816|9_030425
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LT AUTOMÁTICO|2023/2023|5875882|1_103531
@@ -559,7 +558,6 @@ PORSCHE|CAYENNE|3.0 V6 E-HYBRID COUPÉ PLATINUM EDITION AWD TIPTRONIC S|2023/202
 TOYOTA|COROLLA|1.8 VVT-I HYBRID FLEX ALTIS CVT|2022/2023|5761460|13_100904
 TOYOTA|COROLLA|1.8 GLI UPPER 16V FLEX 4P AUTOMÁTICO|2018/2019|5693122|11_051859
 TOYOTA|COROLLA CROSS|1.8 VVT-I HYBRID FLEX XRX CVT|2022/2023|5613721|13_025438
-VOLKSWAGEN|CROSS UP|1.0 MPI 12V FLEX 4P AUTOMATIZADO|2017/2017|5898640|1_022709
 VOLKSWAGEN|JETTA|1.4 250 TSI TOTAL FLEX R-LINE TIPTRONIC|2019/2019|5853277|13_024844
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2020/2021|5875687|9_113907
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2024/2024|5875633|13_031708
@@ -909,27 +907,43 @@ function card(v){
   vw.type="button"; vw.onclick=()=>openQV(v.id); b.type="button"; b.onclick=()=>pickCar(v); b.setAttribute("aria-pressed","false");
   row.append(vw,b); c.append(ph,info,row); return c;
 }
-function renderNew(filtering){
-  const box=$("#newArrival"), news=filtering?[]:CARS.filter(v=>v.novo); box.hidden=!news.length;
-  box.replaceChildren(...news.map(v=>{
-    const a=el("article","na"), ph=el("div","naph");
-    if(v.foto){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.replaceWith(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto em breve"})); }; im.src=v.foto; ph.append(im); } else ph.append(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto em breve"}));
-    ph.append(el("span","badge b2",v.ano)); ph.onclick=()=>openQV(v.id);
-    const gal=(CONFIG.extras[v.id]||{}).galeria||[]; let th=null;
-    if(gal.length>1){ th=el("div","nathumbs"); gal.forEach((f,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const im=new Image(); im.loading="lazy"; im.alt=""; im.referrerPolicy="no-referrer"; im.src=`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`; b.append(im);
-      b.onclick=e=>{ e.stopPropagation(); const main=ph.querySelector("img"); if(main) main.src=im.src; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); track("details_click",v.id,{foto:i+1}); }; th.append(b); }); }
-    const b=el("div","nabody"), ey=el("span","eyebrow"); ey.append(el("i"),"Acabou de entrar no estoque");
-    const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
-    const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto");
-    pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id);
-    bt.append(pk,vw); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),...(v.preco?[el("p","price",money(v.preco))]:[]),el("h4","ftitle","Ficha técnica"),fichaDL(v),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
+function renderNew(){ const box=$("#newArrival"); box.hidden=true; box.replaceChildren(); }
+/* GALERIA AUTOMÁTICA: procura as fotos 1_xxxxxx ... 30_xxxxxx de cada carro no AutoCerto */
+const GALMAX=30;
+function galeriaDe(v){
+  if(v._gal) return v._gal;
+  const ex=CONFIG.extras[v.id]||{};
+  if(ex.galeria&&ex.galeria.length) return v._gal=Promise.resolve(ex.galeria);
+  const m=(v.foto||"").match(/\/(\d+)_(\d+)\.jpg$/);
+  if(!m) return v._gal=Promise.resolve([]);
+  const suf=m[2], tests=[];
+  for(let i=1;i<=GALMAX;i++){ tests.push(new Promise(res=>{ const im=new Image(); im.referrerPolicy="no-referrer"; im.onload=()=>res(im.naturalWidth>1?i+"_"+suf:null); im.onerror=()=>res(null); setTimeout(()=>res(null),9000); im.src=`https://www.autocerto.com/fotos/8454/${v.id}/${i}_${suf}.jpg`; })); }
+  return v._gal=Promise.all(tests).then(r=>{ const g=r.filter(Boolean); if(g.length>1&&g.length<GALMAX) CONFIG.extras[v.id]=Object.assign({},ex,{galeria:g}); return (g.length<GALMAX)?g:[]; });
+}
+function bigCard(v){
+  const a=el("article","na"), ph=el("div","naph"), L=el("div","naleft"); a.dataset.id=v.id;
+  if(v.foto){ const im=new Image(); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.onerror=()=>{ im.replaceWith(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto indisponível no momento"})); }; im.src=v.foto; ph.append(im); } else ph.append(Object.assign(el("div","soon"),{innerHTML:"<b>🚗</b>Foto indisponível no momento"}));
+  ph.append(el("span","badge b2",v.ano)); ph.onclick=()=>openQV(v.id);
+  L.append(ph);
+  const mk=gal=>{ if(gal.length<2||L.querySelector(".nathumbs")) return; const th=el("div","nathumbs");
+    gal.forEach((f,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const im=new Image(); im.loading="lazy"; im.alt=""; im.referrerPolicy="no-referrer"; im.src=`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`; b.append(im);
+      b.onclick=e=>{ e.stopPropagation(); let main=ph.querySelector("img"); if(!main){ main=new Image(); main.alt=carName(v); main.referrerPolicy="no-referrer"; ph.prepend(main); ph.querySelector(".soon")?.remove(); } main.src=im.src; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); track("details_click",v.id,{foto:i+1}); }; th.append(b); });
+    L.append(th); };
+  const b=el("div","nabody"), ey=el("span","eyebrow"); ey.append(el("i"),v.novo?"Acabou de entrar no estoque":"Disponível no estoque");
+  const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
+  const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto");
+  pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id);
+  bt.append(pk,vw); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),...(v.preco?[el("p","price",money(v.preco))]:[]),el("h4","ftitle","Ficha técnica"),fichaDL(v),ch,bt);
+  a.append(L,b);
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); galeriaDe(v).then(mk); } },{rootMargin:"500px"}); io.observe(a); } else galeriaDe(v).then(mk);
+  return a;
 }
 function filterCars(){
   const words=plain($("#search").value).split(/\s+/).filter(Boolean), filtering=!!(tipo||words.length);
-  renderNew(filtering);
-  const list=CARS.filter(v=>(filtering||!v.novo)&&(!tipo||v.tags.includes(tipo))&&words.every(w=>plain(carName(v)).includes(w)));
+  renderNew();
+  const list=CARS.filter(v=>(!tipo||v.tags.includes(tipo))&&words.every(w=>plain(carName(v)).includes(w))).sort((x,y)=>(y.novo?1:0)-(x.novo?1:0));
   QV.list=list.map(v=>v.id);
-  const nodes=list.slice(0,limit).map(card);
+  const nodes=list.slice(0,limit).map(bigCard);
   $("#cars").replaceChildren(...nodes);
   $("#noResult").hidden=list.length>0;
   $("#moreCars").hidden=list.length<=limit;
@@ -947,6 +961,7 @@ function fillQV(){
   if(gal.length>1){ const urls=gal.map(f=>`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`);
     urls.forEach((u,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const t=new Image(); t.loading="lazy"; t.alt=""; t.referrerPolicy="no-referrer"; t.src=u; b.append(t);
       b.onclick=()=>{ im.style.visibility="visible"; im.src=u; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }; th.append(b); }); }
+  galeriaDe(v).then(g=>{ if(g.length>1&&!th.children.length&&CARS.find(x=>x.id===QV.list[QV.i])===v) fillQV(); });
   $("#qvHot").textContent=aviso(visitCount(v.id));
   $("#qvPick").onclick=()=>{ qv.close(); pickCar(v); $("#toSchedule").click(); };
 }
