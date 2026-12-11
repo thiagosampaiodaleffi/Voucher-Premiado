@@ -291,6 +291,13 @@ h2{background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;
 .naleft{min-width:0;display:flex;flex-direction:column}.naleft .naph{flex:1}
 .nathumbs{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0c0c10;scrollbar-width:none}.nathumbs::-webkit-scrollbar{display:none}
 .nathumbs button{flex:none;width:64px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#1b1b1f;opacity:.7}.nathumbs button.on{border-color:var(--gold);opacity:1}.nathumbs img{width:100%;height:100%;object-fit:cover}
+footer a,footer a:visited{color:#fff;text-decoration:none;font-weight:inherit}footer a:hover{color:#fff}
+@keyframes pickblink{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,60,70,.75),0 8px 26px rgba(227,6,19,.5);filter:brightness(1)}50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,60,70,0),0 10px 34px rgba(255,60,70,.85);filter:brightness(1.35)}}
+.pickbar{padding:14px 14px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--red);box-shadow:0 -12px 50px rgba(227,6,19,.45),0 -2px 0 rgba(255,255,255,.08) inset}
+.pickbar .btn{min-height:68px;padding:8px 30px;font-size:27px;letter-spacing:.02em;animation:pickblink 1.15s ease-in-out infinite;border:2px solid #fff}
+.pickbar .btn:disabled{animation:none}
+@media(max-width:560px){.pickbar{gap:10px}.pickbar img{width:54px}.pickbar .btn{flex:1;padding:8px 10px;font-size:24px;min-height:66px}.pickbar strong{font-size:14px}.pickbar small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pickbar .btn{animation:none}}
 .nophoto{display:grid;place-items:center;height:100%;color:var(--mut);font-size:14px}.nudge2{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(37,211,102,.5);border-radius:12px;background:rgba(18,140,74,.15);font-size:15px}.nudge2 a{color:#6be3a2;font-weight:700}
 dialog#qv{border:0;padding:0;background:transparent;color:#fff;width:min(560px,94vw);max-height:92vh;overflow:visible;margin:auto}
 dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
@@ -379,9 +386,9 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 </section>
 
 <section class="screen" id="vehicles" hidden>
+  <div id="newArrival" class="newarea" hidden></div>
   <h2 tabindex="-1">Escolha seu veículo</h2>
   <p class="hint" id="carsHint">Passo 1 de 3 · toque em “Visualizar” para ver de perto ou em “Quero este” para agendar.</p>
-  <div id="newArrival" class="newarea" hidden></div>
   <div id="catalog">
     <div class="tools"><label class="field"><span>Pesquisar por modelo</span><input id="search" type="search" placeholder="Ex.: Onix, Corolla, T-Cross"></label></div>
     <div class="chips" id="brands" role="group" aria-label="Filtrar por tipo de carro"></div>
@@ -462,7 +469,7 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 <section class="route" id="route" aria-labelledby="rt">
   <div>
     <p class="tag"><i></i>Venha nos visitar</p>
-    <h2 id="rt">Contato e localização</h2>
+    <h2 id="rt">Onde estamos</h2>
     <address>Av. Senador Vergueiro, 4647 – Rudge Ramos<br>São Bernardo do Campo – SP<br><a class="tel" href="tel:+551143676767">(11) 4367-6767</a></address>
   </div>
   <div class="routebtns" data-routes data-contact></div>
@@ -1138,14 +1145,14 @@ document.addEventListener("mouseout",e=>{ if(exitShown||e.relatedTarget||e.clien
 
 /* ===== INÍCIO ===== */
 /* ===== ROTA (Google Maps e Waze) ===== */
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Gilcar Veículos, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo")+"&query_place_id=ChIJ9Xt0DxpDzpQR96K8PXbRdYs";
+const MAPS_URL = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent("Gilcar Veículos, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo")+"&destination_place_id=ChIJ9Xt0DxpDzpQR96K8PXbRdYs";
 const WAZE_URL = "https://waze.com/ul?q="+encodeURIComponent("Gilcar Veículos, Av. Senador Vergueiro, 4647, Rudge Ramos, São Bernardo do Campo")+"&navigate=yes";
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 const CHAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
 const NAV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg>';
 function routeLink(cls,icon,label,href){ const a=el("a","rbtn "+cls); a.innerHTML=icon+"<span></span>"; a.lastChild.textContent=label; a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
 document.querySelectorAll("[data-routes]").forEach(box=>{
-  box.append(routeLink("waze",NAV,"Abrir no Waze",WAZE_URL),routeLink("maps",PIN,"Abrir no Google Maps",MAPS_URL));
+  box.append(routeLink("waze",NAV,"Traçar rota no Waze",WAZE_URL),routeLink("maps",PIN,"Traçar rota no Google Maps",MAPS_URL));
   if(box.hasAttribute("data-contact")) box.append(routeLink("ig",IGSVG,"Instagram @gilcar_1972",CONFIG.instagram)); if(box.hasAttribute("data-contact")) box.prepend(routeLink("zap",CHAT,"Chamar no WhatsApp",wa("Olá, Gilcar! Quero saber mais sobre a visita premiada.")));
 });
 document.querySelectorAll("[data-routes-inline]").forEach(s=>{ [["Google Maps",MAPS_URL],["Waze",WAZE_URL]].forEach(([t,u])=>{ const a=el("a","",t); a.href=u; a.target="_blank"; a.rel="noopener"; s.append(a); }); });
