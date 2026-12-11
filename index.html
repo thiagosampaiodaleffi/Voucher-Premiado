@@ -372,6 +372,14 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 /* fotos inteiras, sem corte */
 .car .ph img,.fcard img,.na .naph img,.qv-img img,.ficha .fph img,.pickbar img,.sumtop img{object-fit:contain;background:#1b1b1f}
 .car:hover .ph img,.na:hover .naph img{transform:none}
+/* fotos 100% visíveis (sem corte e sem degradê por cima) */
+.car .ph,.qv-img,.fcard .fi{aspect-ratio:4/3}
+.na .naph{aspect-ratio:4/3}
+.car .ph:after,.qv-img:after,.na .naph:after,.ficha .fph:after{display:none!important}
+.car .ph img,.fcard .fi img,.na .naph img,.qv-img img,.ficha .fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;background:#1b1b1f}
+.qvthumbs img,.nathumbs img{object-fit:contain!important;background:#1b1b1f}
+@media(min-width:620px){.ficha .fph{aspect-ratio:4/3;min-height:0}}
+@media(min-width:760px){.na .naph{aspect-ratio:auto;min-height:340px}}
 </style>
 </head>
 <body>
