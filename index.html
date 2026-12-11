@@ -360,6 +360,15 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .social a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 16px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:#101014;color:#fff;font-weight:700;text-decoration:none;transition:transform .2s,border-color .2s}
 .social a:hover{transform:translateY(-2px);border-color:#fff}
 .social svg{width:22px;height:22px;fill:#fff;flex:none}
+.ftitle{font:italic 900 18px/1 var(--display);text-transform:uppercase;color:#fff;margin:12px 0 6px}
+.ftec{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.ftec div{padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.04)}
+.ftec dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ftec dd{font-weight:700;font-size:15px}
+.qvthumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0}
+.qvthumbs button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#15151a;cursor:pointer}
+.qvthumbs button.on{border-color:var(--red)}
+.qvthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -412,7 +421,8 @@ dialog#qv::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 <dialog id="qv" aria-labelledby="qvTitle"><div class="qv-in">
   <button class="qv-x" id="qvClose" type="button" aria-label="Fechar">×</button>
   <div class="qv-img"><img id="qvImg" alt=""><button class="qv-nav prev" id="qvPrev" type="button" aria-label="Carro anterior">‹</button><button class="qv-nav next" id="qvNext" type="button" aria-label="Próximo carro">›</button><span class="badge b1" id="qvBrand"></span><span class="badge b2" id="qvYear"></span><span class="badge newb" id="qvNew" hidden>Acabou de entrar no estoque</span></div>
-  <div class="qv-body"><h3 id="qvTitle"></h3><p class="qv-ver" id="qvVer"></p><p class="price" id="qvPrice"></p><p class="hot big"><i></i><span id="qvHot"></span></p>
+  <div class="qvthumbs" id="qvThumbs" hidden></div>
+  <div class="qv-body"><h3 id="qvTitle"></h3><p class="qv-ver" id="qvVer"></p><p class="price" id="qvPrice"></p><h4 class="ftitle">Ficha técnica</h4><div id="qvFicha"></div><p class="hot big"><i></i><span id="qvHot"></span></p>
     <div class="qv-actions"><button class="btn" id="qvPick" type="button">Quero este e agendar</button></div>
     <p class="micro">Visita sem compromisso · Voucher na loja</p></div>
 </div></dialog>
@@ -500,21 +510,19 @@ const CONFIG = {
      NÃO se atualiza sozinho: apague a linha do carro vendido e acrescente os novos.
      Formato: marca|modelo|versão|ano|código do anúncio|nome da foto (sem .jpg) */
   veiculos: `
-VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO COM TETO SOLAR|2023/2024|5875951|12_044133
 BMW|118i|1.5 12V GASOLINA SPORT GP STEPTRONIC|2022/2023|5827228|12_111746
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2025|5660068|1_114915
 BMW|X1|2.0 16V TURBO GASOLINA SDRIVE20I M SPORT STEPTRONIC|2024/2024|5613764|7_112825
 BMW|X4|2.0 16V GASOLINA XDRIVE30I M SPORT STEPTRONIC|2024/2024|5853776|14_111851
-CHERY|ARRIZO 6|1.5 VVT TURBO iFLEX GSX CVT|2020/2021|5853328|10_053748
+BYD|DOLPHIN|44,9 KW ELÉTRICO GS|2026/2027|5766620|1_033849
 CHERY|TIGGO 5X PRO|1.5 TCI FLEX HYBRID CVT|2022/2023|5714582|16_042231
 CHERY|TIGGO 8|1.6 TGDI GASOLINA TXS MAX DRIVE DCT|2023/2024|5613816|9_030425
-CHEVROLET|EQUINOX|1.5 16V TURBO GASOLINA PREMIER AWD AUTOMÁTICO|2022/2022|5613750|13_112453
+CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LT AUTOMÁTICO|2023/2023|5875882|1_103531
 CHEVROLET|ONIX|1.0 TURBO FLEX LT MANUAL|2023/2024|5756020|11_035427
-CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LT AUTOMÁTICO|2022/2023|5736145|3_030755
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LTZ AUTOMÁTICO|2023/2024|5613778|12_100325
 CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LTZ MANUAL|2022/2023|5613752|2_111848
+CHEVROLET|TRACKER|1.0 TURBO FLEX LTZ AUTOMÁTICO|2024/2024|5876129|1_050636
 CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2025/2025|5851701|15_034358
-CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2025/2025|5771376|12_052137
 CHEVROLET|TRACKER|1.2 TURBO FLEX PREMIER AUTOMÁTICO|2020/2021|5713828|18_111514
 CITROEN|C3|1.0 FIREFLY FLEX LIVE PACK MANUAL|2023/2024|5661924|11_103031
 FIAT|ARGO|1.0 FIREFLY FLEX DRIVE MANUAL|2020/2021|5870311|1_010427
@@ -524,36 +532,36 @@ FIAT|STRADA|1.3 FIREFLY FLEX ENDURANCE CS PLUS MANUAL|2023/2024|5763224|9_120228
 FIAT|TORO|1.3 TURBO 270 FLEX VOLCANO AT6|2023/2023|5664167|12_032808
 GWM|HAVAL H6|1.5 HEV PREMIUM E-TRACTION|2025/2025|5654423|13_034644
 HONDA|CIVIC|2.0 16V FLEXONE EXL 4P CVT|2018/2018|5850128|13_020619
-HONDA|FIT|1.5 EXL 16V FLEX 4P AUTOMÁTICO|2021/2021|5814864|1_070837
 HONDA|HR-V|1.8 16V FLEX EX 4P AUTOMÁTICO|2019/2019|5743772|9_101140
 HYUNDAI|CRETA|1.6 16V FLEX ATTITUDE AUTOMÁTICO|2018/2019|5781667|12_010532
-HYUNDAI|CRETA|1.0 TGDI FLEX N LINE AUTOMÁTICO|2022/2023|5683600|16_045217
-HYUNDAI|HB20|1.6 PREMIUM 16V FLEX 4P AUTOMÁTICO|2013/2014|5870343|1_011042
+HYUNDAI|HB20|1.6 PREMIUM 16V FLEX 4P AUTOMÁTICO|2013/2014|5870343|13_113145
 HYUNDAI|HB20|1.0 12V FLEX EVOLUTION MANUAL|2022/2022|5844696|11_094003
 HYUNDAI|HB20S|1.0 12V FLEX LIMITED PLUS MANUAL|2023/2024|5613810|1_092034
 HYUNDAI|IX35|2.0 MPFI GL 16V FLEX 4P AUTOMÁTICO|2021/2022|5613813|15_022805
-JAECOO|7|1.5 TGDI PHEV PRESTIGE DHT|2025/2026|5687541|15_034537
-JEEP|COMPASS|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2023|5831047|10_095955
-JEEP|RENEGADE|1.8 16V FLEX LIMITED 4P AUTOMÁTICO|2018/2019|5870415|1_012509
+JEEP|RENEGADE|1.3 T270 TURBO FLEX LONGITUDE AT6|2025/2026|5876026|1_060715
+JEEP|RENEGADE|1.8 16V FLEX LIMITED 4P AUTOMÁTICO|2018/2019|5870415|3_060354
 JEEP|RENEGADE|1.8 16V FLEX SPORT 4P AUTOMÁTICO|2018/2018|5846509|11_114229
 JEEP|RENEGADE|1.8 16V FLEX 4P AUTOMÁTICO|2017/2018|5844680|13_095330
 JEEP|RENEGADE|1.3 T270 TURBO FLEX LONGITUDE AT6|2023/2024|5797506|12_022459
 JEEP|RENEGADE|1.8 16V FLEX 4P AUTOMÁTICO|2020/2020|5736530|12_113640
-NISSAN|KICKS|1.6 16V FLEXSTART SENSE XTRONIC|2023/2023|5850431|1_053439
-NISSAN|KICKS|1.6 16V FLEXSTART ADVANCE XTRONIC|2022/2023|5613817|13_042254
+NISSAN|KICKS|1.6 16V FLEXSTART SENSE XTRONIC|2023/2023|5850431|11_044015
 NISSAN|VERSA|1.6 16V FLEX ADVANCE XTRONIC|2023/2024|5849880|1_044302
 PEUGEOT|208|1.6 16V FLEX GRIFFE AT6|2022/2023|5849368|13_104020
 PORSCHE|CAYENNE|3.0 V6 E-HYBRID COUPÉ PLATINUM EDITION AWD TIPTRONIC S|2023/2023|5632672|1_023537
 TOYOTA|COROLLA|1.8 VVT-I HYBRID FLEX ALTIS CVT|2022/2023|5761460|13_100904
 TOYOTA|COROLLA|1.8 GLI UPPER 16V FLEX 4P AUTOMÁTICO|2018/2019|5693122|11_051859
 TOYOTA|COROLLA CROSS|1.8 VVT-I HYBRID FLEX XRX CVT|2022/2023|5613721|13_025438
+VOLKSWAGEN|CROSS UP|1.0 MPI 12V FLEX 4P AUTOMATIZADO|2017/2017|5898640|1_022709
+VOLKSWAGEN|FOX|1.6 MSI TOTAL FLEX CONNECT 4P MANUAL|2018/2019|5875780|1_043602
 VOLKSWAGEN|JETTA|1.4 250 TSI TOTAL FLEX R-LINE TIPTRONIC|2019/2019|5853277|13_024844
-VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2024/2024|5716340|14_094305
+VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2020/2021|5875687|9_113907
+VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2024/2024|5875633|13_031708
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2023/2024|5668591|15_092431
 VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2022/2022|5638791|11_024530
 VOLKSWAGEN|POLO|1.0 170 TSI SENSE AUTOMÁTICO|2024/2025|5723439|10_125048
 VOLKSWAGEN|POLO|1.0 MPI TOTAL FLEX MANUAL|2018/2019|5643068|13_112452
 VOLKSWAGEN|POLO|1.0 170 TSI HIGHLINE AUTOMÁTICO|2025/2026|5613812|10_112153
+VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO COM TETO SOLAR|2023/2024|5875951|1_034605
 VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2022/2023|5850245|15_110024
 VOLKSWAGEN|T-CROSS|1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO|2019/2020|5759131|9_104435
 VOLKSWAGEN|T-CROSS|1.0 200 TSI TOTAL FLEX SENSE AUTOMÁTICO|2020/2020|5693192|7_034442
@@ -561,15 +569,75 @@ VOLKSWAGEN|UP|1.0 TSI MOVE UP 12V FLEX 4P MANUAL|2016/2017|5680853|12_035422
 VOLKSWAGEN|VIRTUS|1.0 200 TSI COMFORTLINE AUTOMÁTICO|2021/2021|5794824|1_113622
 VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2023/2024|5788734|12_040959
 VOLKSWAGEN|VIRTUS|1.0 200 TSI HIGHLINE AUTOMÁTICO|2024/2024|5729406|14_042547
-CHEVROLET|ONIX|1.0 TURBO FLEX PLUS LT AUTOMÁTICO|2023/2023|5875882|1_103531
-JEEP|RENEGADE|1.3 T270 TURBO FLEX LONGITUDE AT6|2025/2026|5876026|1_060715
-VOLKSWAGEN|NIVUS|1.0 200 TSI TOTAL FLEX COMFORTLINE AUTOMÁTICO|2024/2024|5875633|13_031708
-BYD|DOLPHIN|44,9 KW ELÉTRICO GS|2026/2027|5766620|1_033849
-OMODA|5|1.5 TGDI PHEV LUXURY DHT|2026/2027|5766664|1_043118
 `,
 
   /* PREÇOS: copiados de gilcar.com.br/Veiculos (id do anúncio: valor em R$). */
-  precos: {"5875951":127900,"5827228":182888,"5660068":305889,"5613764":339888,"5853776":332888,"5853328":77999,"5714582":110999,"5613816":141900,"5613750":128900,"5756020":79888,"5736145":77900,"5613778":85900,"5613752":74900,"5851701":114900,"5771376":117999,"5713828":105888,"5661924":67900,"5870311":59900,"5613731":94900,"5707267":102900,"5763224":74900,"5664167":127900,"5654423":180999,"5850128":105888,"5814864":90999,"5743772":105888,"5781667":82888,"5683600":129900,"5870343":59900,"5844696":67888,"5613810":78900,"5613813":105900,"5687541":205899,"5831047":116900,"5870415":77900,"5846509":70999,"5844680":72888,"5797506":105888,"5736530":74888,"5850431":92900,"5613817":97900,"5849880":95999,"5849368":85888,"5632672":629999,"5761460":140900,"5693122":88999,"5613721":136888,"5853277":107888,"5716340":112900,"5668591":102900,"5638791":100999,"5723439":91999,"5643068":64900,"5613812":110888,"5850245":110900,"5759131":107999,"5693192":88999,"5680853":57900,"5794824":81999,"5788734":110888,"5729406":112999,"5875882":77900,"5876026":115900,"5875633":97900,"5766620":137900,"5766664":151900},
+  precos: {"5827228":182888,"5660068":299999,"5613764":339888,"5853776":332888,"5766620":137900,"5714582":110999,"5613816":141900,"5875882":77900,"5756020":79888,"5613778":85900,"5613752":74900,"5876129":94900,"5851701":114900,"5713828":105888,"5661924":67900,"5870311":59900,"5613731":94900,"5707267":102900,"5763224":74900,"5664167":127900,"5654423":180999,"5850128":105888,"5743772":105888,"5781667":82888,"5870343":59900,"5844696":67888,"5613810":78900,"5613813":105900,"5876026":115900,"5870415":77900,"5846509":70999,"5844680":72888,"5797506":105888,"5736530":74888,"5850431":92900,"5849880":95888,"5849368":85888,"5632672":629999,"5761460":140900,"5693122":88999,"5613721":136888,"5898640":60900,"5875780":61888,"5853277":107888,"5875687":97900,"5875633":97900,"5668591":103900,"5638791":100999,"5723439":91999,"5643068":64900,"5613812":110888,"5875951":127900,"5850245":110900,"5759131":107999,"5693192":88999,"5680853":57900,"5794824":81999,"5788734":110888,"5729406":112999},
+
+  /* FICHA TÉCNICA: copiada do site (km|cor|combustível|câmbio|portas). Blindados e 0 km abaixo. */
+  fichas: {
+    "5827228":"36392|Azul|Gasolina|Automático|4",
+    "5660068":"21715|Preto|Gasolina|Automático|4",
+    "5613764":"28020|Preto|Gasolina|Automático|4",
+    "5853776":"5659|Cinza|Gasolina|Automático|4",
+    "5766620":"0||Elétrico|Automático|4",
+    "5714582":"39185|Preto|Gasolina e Elétrico|CVT|4",
+    "5613816":"57793|Preto|Gasolina|Automático|4",
+    "5875882":"21609|Vermelho|Flex|Automático|4",
+    "5756020":"28984|Azul|Flex|Manual|4",
+    "5613778":"19578|Prata|Flex|Automático|4",
+    "5613752":"49872|Prata|Flex|Manual|4",
+    "5876129":"42719|Azul|Flex|Automático|5",
+    "5851701":"22240|Branco|Flex|Automático|5",
+    "5713828":"18264|Prata|Flex|Automático|4",
+    "5661924":"31050|Branco|Flex|Manual|4",
+    "5870311":"69359|Preto|Flex|Manual|5",
+    "5613731":"4267|Cinza|Flex|Manual|4",
+    "5707267":"47803|Branco|Flex|CVT|4",
+    "5763224":"49167|Branco|Flex|Manual|2",
+    "5664167":"58435|Vermelho|Flex|Automático|4",
+    "5654423":"21470|Cinza|Gasolina e Elétrico|Automático|4",
+    "5850128":"106222|Prata|Flex|CVT|4",
+    "5743772":"67375|Preto|Flex|Automático|4",
+    "5781667":"100782|Branco|Flex|Automático|4",
+    "5870343":"110916|Branco|Flex|Automático|4",
+    "5844696":"69365|Prata|Flex|Manual|4",
+    "5613810":"56259|Cinza|Flex|Manual|4",
+    "5613813":"63996|Cinza|Flex|Automático|4",
+    "5876026":"10189|Azul|Flex|Automático|5",
+    "5870415":"96717|Cinza|Flex|Automático|4",
+    "5846509":"59165|Cinza|Flex|Automático|4",
+    "5844680":"82757|Branco|Flex|Automático|4",
+    "5797506":"45134|Cinza|Flex|Automático|4",
+    "5736530":"93052|Prata|Flex|Automático|4",
+    "5850431":"30941|Preto|Flex|Automático|5",
+    "5849880":"38648|Preto|Flex|Automático|4",
+    "5849368":"45270|Branco|Flex|Automático|5",
+    "5632672":"20497|Cinza|Gasolina e Elétrico|Automático|4",
+    "5761460":"26477|Preto|Flex|CVT|4",
+    "5693122":"132618|Cinza|Flex|Automático|4",
+    "5613721":"102376|Cinza|Gasolina e Elétrico|Automático|4",
+    "5898640":"110218|Preto|Flex|Manual|4",
+    "5875780":"80925|Preto|Flex|Manual|4",
+    "5853277":"82935|Prata|Flex|Automático|4",
+    "5875687":"63884|Branco|Flex|Automático|5",
+    "5875633":"25013|Cinza|Flex|Automático|5",
+    "5668591":"23444|Vermelho|Flex|Automático|4",
+    "5638791":"54223|Cinza|Flex|Automático|4",
+    "5723439":"27511|Preto|Flex|Automático|4",
+    "5643068":"84991|Preto|Flex|Manual|4",
+    "5613812":"2621|Prata|Flex|Automático|4",
+    "5875951":"28493|Cinza|Flex|Automático|5",
+    "5850245":"39388|Preto|Flex|Automático|5",
+    "5759131":"84588|Marrom|Flex|Manual|4",
+    "5693192":"63000|Prata|Flex|Automático|4",
+    "5680853":"130183|Vermelho|Flex|Manual|4",
+    "5794824":"67000|Preto|Flex|Automático|4",
+    "5788734":"32930|Cinza|Flex|Automático|4",
+    "5729406":"36557|Cinza|Flex|Automático|4"
+  },
+  blindados: ["5613764","5632672"],
+  /* GALERIA DE FOTOS (opcional): em extras, por id: galeria: ["1_103531","2_103531",...] (nome do arquivo no AutoCerto, sem .jpg) */
 
   /* HORÁRIOS por dia da semana (0=domingo ... 6=sábado).
      Exemplo de formato: { 1:["HH:MM","HH:MM"], 6:["HH:MM"] }
@@ -581,21 +649,19 @@ OMODA|5|1.5 TGDI PHEV LUXURY DHT|2026/2027|5766664|1_043118
   /* HORÁRIOS OCUPADOS (aparecem riscados como “Ocupado”). Mantenha de acordo com a sua agenda real. */
   ocupadosTodos: [],                                      // (vazio) cada carro tem seus próprios horários ocupados abaixo
   ocupadosPorCarro: {
-    "5875951":["08:00", "11:00"],
     "5827228":["10:00", "11:00"],
     "5660068":["11:00", "16:00"],
     "5613764":["09:00", "13:00"],
     "5853776":["09:00", "15:00"],
-    "5853328":["10:00", "18:00"],
+    "5766620":["15:00", "16:00"],
     "5714582":["09:00", "11:00"],
     "5613816":["13:00", "16:00"],
-    "5613750":["08:00", "09:00"],
+    "5875882":["12:00", "15:00"],
     "5756020":["15:00", "16:00"],
-    "5736145":["08:00", "09:00"],
     "5613778":["14:00", "16:00"],
     "5613752":["09:00", "18:00"],
+    "5876129":["08:00", "11:00"],
     "5851701":["09:00", "13:00"],
-    "5771376":["11:00", "15:00"],
     "5713828":["11:00", "17:00"],
     "5661924":["09:00", "10:00"],
     "5870311":["11:00", "13:00"],
@@ -605,59 +671,54 @@ OMODA|5|1.5 TGDI PHEV LUXURY DHT|2026/2027|5766664|1_043118
     "5664167":["08:00", "10:00"],
     "5654423":["08:00", "18:00"],
     "5850128":["13:00", "15:00"],
-    "5814864":["10:00", "11:00"],
     "5743772":["11:00", "13:00"],
     "5781667":["11:00", "15:00"],
-    "5683600":["13:00", "18:00"],
     "5870343":["13:00", "14:00"],
     "5844696":["08:00", "10:00"],
     "5613810":["11:00", "14:00"],
     "5613813":["16:00", "17:00"],
-    "5687541":["09:00", "15:00"],
-    "5831047":["14:00", "18:00"],
+    "5876026":["10:00", "11:00"],
     "5870415":["08:00", "15:00"],
     "5846509":["11:00", "18:00"],
     "5844680":["15:00", "18:00"],
     "5797506":["10:00", "11:00"],
     "5736530":["09:00", "12:00"],
     "5850431":["09:00", "10:00"],
-    "5613817":["11:00", "17:00"],
     "5849880":["08:00", "17:00"],
     "5849368":["11:00", "17:00"],
     "5632672":["10:00", "15:00"],
     "5761460":["08:00", "14:00"],
     "5693122":["08:00", "18:00"],
     "5613721":["10:00", "12:00"],
+    "5898640":["10:00", "11:00"],
+    "5875780":["11:00", "16:00"],
     "5853277":["13:00", "14:00"],
-    "5716340":["08:00", "16:00"],
+    "5875687":["09:00", "13:00"],
+    "5875633":["11:00", "16:00"],
     "5668591":["09:00", "17:00"],
     "5638791":["12:00", "13:00"],
     "5723439":["09:00", "11:00"],
     "5643068":["08:00", "17:00"],
     "5613812":["08:00", "16:00"],
+    "5875951":["08:00", "11:00"],
     "5850245":["08:00", "11:00"],
     "5759131":["08:00", "10:00"],
     "5693192":["08:00", "16:00"],
     "5680853":["13:00", "16:00"],
     "5794824":["12:00", "18:00"],
     "5788734":["08:00", "09:00"],
-    "5729406":["15:00", "16:00"],
-    "5875882":["12:00", "15:00"],
-    "5876026":["10:00", "11:00"],
-    "5875633":["11:00", "16:00"],
-    "5766620":["15:00", "16:00"],
-    "5766664":["08:00", "09:00"]
+    "5729406":["15:00", "16:00"]
   },   // 2 horários ocupados por carro (código do anúncio)
   ocupadosOito: [],   // carros com o horário das 08:00 ocupado
   ocupadosVip: {},
   /* VITRINE: ids dos carros em destaque na primeira tela (os mais top da Gilcar) */
-  destaques: ["5875951","5632672","5853776","5687541","5654423","5827228","5683600"],
+  destaques: ["5875951","5632672","5853776","5613816","5654423","5827228","5660068"],
   /* EM PREPARAÇÃO: ids dos carros que ainda não estão prontos. Eles NÃO aparecem no site. */
   emPreparacao: [],
   /* ACABOU DE ENTRAR NO ESTOQUE: ids que recebem o aviso. Apague o id quando o carro deixar de ser novidade. */
   novos: ["5875951"],
   /* DADOS EXTRAS por id: foto (link ou imagem) e link do anúncio, para carros sem código no AutoCerto */
-  extras: { "5875951": { foto: "", link: "https://gilcar.com.br/Veiculo/t-cross-1.4-250-tsi-total-flex-highline-automatico-2024/5875951/detalhes", galeria: ["12_044133", "3_044132", "3_044133", "4_044133", "5_044133", "2_044132", "10_044133", "1_044132", "7_044133"] } },
+  extras: { "5875951": { foto: "", link: "https://gilcar.com.br/Veiculo/t-cross-1.4-250-tsi-total-flex-highline-automatico-2024/5875951/detalhes" } },
   reservados: [],
   /* Reservas por data específica. Formato: { "AAAA-MM-DD": ["15:00"] } */
   reservadosDatas: {},
@@ -665,7 +726,7 @@ OMODA|5|1.5 TGDI PHEV LUXURY DHT|2026/2027|5766664|1_043118
   /* Carros com agendamento só a partir de AMANHÃ (não aceitam visita no mesmo dia). Código do anúncio:
      Jaecoo 7, UP, BMW X4, Arrizo 6, Tiggo 5X Pro, C3, Toro, Haval H6, Honda Fit, Creta N Line, Porsche Cayenne,
      Corolla GLI 2019, Nivus 23 mil km, Nivus 54 mil km, T-Cross 84 mil km, T-Cross 63 mil km, Virtus 32 mil km, Virtus 36 mil km */
-  antecedencia: ["5687541","5680853","5853776","5853328","5714582","5661924","5664167","5654423","5814864","5683600","5632672","5693122","5668591","5638791","5759131","5693192","5788734","5729406"],
+  antecedencia: ["5680853","5853776","5714582","5661924","5664167","5654423","5632672","5693122","5668591","5638791","5759131","5693192","5788734","5729406"],
 
   /* VISITAS AGENDADAS (aviso nos carros). Só coloque números REAIS.
      Formato: visitas: { "código do anúncio": quantidade }  (o código aparece no WhatsApp: "cód. 5660068")
@@ -758,6 +819,13 @@ function openGift(){
 
 /* ===== ETAPA 1: VEÍCULOS ===== */
 const money = n => "R$ "+Number(n).toLocaleString("pt-BR");
+const fichaDL = v => {
+  const f=v.ficha||[], dl=el("dl","ftec"); if(f.length<5) return dl;
+  const km=+f[0], it=[["Ano",v.ano],["Km",km?km.toLocaleString("pt-BR")+" km":"Zero km"],["Cor",f[1]],["Combustível",f[2]],["Câmbio",f[3]],["Portas",f[4]],["Carroceria",v.tags[v.tags.length-1]]];
+  if((CONFIG.blindados||[]).includes(v.id)) it.push(["Blindagem","Blindado"]);
+  it.filter(x=>x[1]).forEach(([k,val])=>{ const d=el("div"); d.append(el("dt","",k),el("dd","",String(val))); dl.append(d); });
+  return dl;
+};
 const carName = v => `${v.marca} ${v.modelo} ${v.versao} ${v.ano}`;
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const CARS = CONFIG.veiculos.trim().split("\n").filter(Boolean).map(line=>{
@@ -767,6 +835,7 @@ const CARS = CONFIG.veiculos.trim().split("\n").filter(Boolean).map(line=>{
     foto:(CONFIG.extras[id]&&CONFIG.extras[id].foto)||(arquivo?`https://www.autocerto.com/fotos/8454/${id}/${arquivo}.jpg`:""),
     link:(CONFIG.extras[id]&&CONFIG.extras[id].link)||`https://gilcar.com.br/Veiculo/${slug}/${id}/detalhes`,
     preco:(CONFIG.precos||{})[id]||0,
+    ficha:(CONFIG.fichas&&CONFIG.fichas[id]||"").split("|"),
     novo:CONFIG.novos.includes(id) };
 });
 CARS.splice(0,CARS.length,...CARS.filter(v=>!CONFIG.emPreparacao.includes(v.id)));
@@ -776,7 +845,7 @@ const BODY={"X1":"SUV","X4":"SUV","TIGGO 5X PRO":"SUV","TIGGO 8":"SUV","EQUINOX"
 function tagsOf(v){
   const t=[], ver=v.versao.toUpperCase();
   if(/HYBRID|HEV|PHEV/.test(ver)) t.push("Híbrido");
-  if(/MANUAL/.test(ver)) t.push("Manual"); else t.push("Automático");
+  if(/MANUAL|AUTOMATIZADO/.test(ver)) t.push("Manual"); else t.push("Automático");
   let b=BODY[v.modelo]||"Hatch"; if(v.modelo==="ONIX"&&/PLUS/.test(ver)) b="Sedan"; t.push(b);
   return t;
 }
@@ -846,7 +915,7 @@ function renderNew(filtering){
     const ch=el("div","chipsrow"); [/TETO SOLAR/i.test(v.versao)?"☀ Teto solar":"",...v.tags].filter(Boolean).forEach(t=>ch.append(el("span","",t)));
     const bt=el("div","nabtn"), pk=el("button","btn","Quero este e agendar"), vw=el("button","btn alt","Ver de perto");
     pk.type=vw.type="button"; pk.onclick=()=>{ pickCar(v); $("#toSchedule").click(); }; vw.onclick=()=>openQV(v.id);
-    bt.append(pk,vw); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),...(v.preco?[el("p","price",money(v.preco))]:[]),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
+    bt.append(pk,vw); b.append(ey,el("h3","",`${v.marca} ${v.modelo}`),el("p","ver",v.versao),...(v.preco?[el("p","price",money(v.preco))]:[]),el("h4","ftitle","Ficha técnica"),fichaDL(v),ch,bt); const L=el("div","naleft"); L.append(ph); if(th) L.append(th); a.append(L,b); return a; }));
 }
 function filterCars(){
   const words=plain($("#search").value).split(/\s+/).filter(Boolean), filtering=!!(tipo||words.length);
@@ -866,7 +935,11 @@ const qv=$("#qv");
 function fillQV(){
   const v=CARS.find(x=>x.id===QV.list[QV.i]); if(!v) return;
   const im=$("#qvImg"); im.alt=carName(v); im.referrerPolicy="no-referrer"; im.style.visibility="visible"; im.onerror=()=>{ im.style.visibility="hidden"; }; if(v.foto) im.src=v.foto; else { im.removeAttribute("src"); im.style.visibility="hidden"; }
-  $("#qvNew").hidden=!v.novo; $("#qvBrand").textContent=v.marca; $("#qvYear").textContent=v.ano; $("#qvTitle").textContent=v.modelo; $("#qvVer").textContent=v.versao; $("#qvPrice").textContent=v.preco?money(v.preco):"";
+  $("#qvNew").hidden=!v.novo; $("#qvBrand").textContent=v.marca; $("#qvYear").textContent=v.ano; $("#qvTitle").textContent=v.modelo; $("#qvVer").textContent=v.versao; $("#qvPrice").textContent=v.preco?money(v.preco):""; $("#qvFicha").replaceChildren(fichaDL(v));
+  const gal=((CONFIG.extras[v.id]||{}).galeria||[]), th=$("#qvThumbs"); th.replaceChildren(); th.hidden=gal.length<2;
+  if(gal.length>1){ const urls=gal.map(f=>`https://www.autocerto.com/fotos/8454/${v.id}/${f}.jpg`);
+    urls.forEach((u,i)=>{ const b=el("button",i?"":"on"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)); const t=new Image(); t.loading="lazy"; t.alt=""; t.referrerPolicy="no-referrer"; t.src=u; b.append(t);
+      b.onclick=()=>{ im.style.visibility="visible"; im.src=u; th.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }; th.append(b); }); }
   $("#qvHot").textContent=aviso(visitCount(v.id));
   $("#qvPick").onclick=()=>{ qv.close(); pickCar(v); $("#toSchedule").click(); };
 }
